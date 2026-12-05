@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Admin - Venue & Menu Manager</title>
+<title>Admin - Venue &amp; Business Manager</title>
 <style>
 :root {
   --bg: #0c0a09;
@@ -273,7 +273,7 @@ button.danger {
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {
   getAuth,
   signInWithEmailAndPassword,
@@ -293,7 +293,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
-const app = initializeApp(firebaseConfig);
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
@@ -357,15 +357,17 @@ function getVenueUrl(slug) {
 }
 
 function getBusinessType() {
-  return (customTypeInput.value || "").trim() || typeSelect.value || "Business";
+  return (customTypeInput && customTypeInput.value ? customTypeInput.value.trim() : "") ||
+    (typeSelect ? typeSelect.value : "") ||
+    "Business";
 }
 
 function buildAdSummary(slug) {
-  const bizName = (nameInput.value || "").trim() || slug || "Your Business";
-  const loc = (locInput.value || "").trim();
+  const bizName = (nameInput && nameInput.value ? nameInput.value.trim() : "") || slug || "Your Business";
+  const loc = locInput && locInput.value ? locInput.value.trim() : "";
   const bizType = getBusinessType();
-  const curr = (currencyInput.value || "").trim();
-  const desc = (descInput.value || "").trim() || "Scan for menu, services, featured team & full details";
+  const curr = currencyInput && currencyInput.value ? currencyInput.value.trim() : "";
+  const desc = (descInput && descInput.value ? descInput.value.trim() : "") || "Scan for menu, services, featured team & full details";
   const metaParts = [bizType, loc, curr].filter(Boolean).join(" • ");
   return `${bizName}${metaParts ? ` (${metaParts})` : ""} — ${desc} | Ready in 30 mins.`;
 }
@@ -373,237 +375,278 @@ function buildAdSummary(slug) {
 function updateShareLink(rawSlug) {
   const slug = sanitizeSlug(rawSlug);
   const url = getVenueUrl(slug);
-  qrUrlEl.textContent = slug ? `Website Link: ${url}` : "";
-  pkgLinkEl.textContent = url;
-  adPreviewEl.textContent = buildAdSummary(slug);
-  qrImgEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=12&data=${encodeURIComponent(url)}`;
+  if (qrUrlEl) qrUrlEl.textContent = slug ? `Website Link: ${url}` : "";
+  if (pkgLinkEl) pkgLinkEl.textContent = url;
+  if (adPreviewEl) adPreviewEl.textContent = buildAdSummary(slug);
+  if (qrImgEl) {
+    qrImgEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=12&data=${encodeURIComponent(url)}`;
+  }
 }
 
 function cleanSlug() {
-  const s = sanitizeSlug(slugInput.value);
-  slugInput.value = s;
+  const s = sanitizeSlug(slugInput ? slugInput.value : "");
+  if (slugInput) slugInput.value = s;
   updateShareLink(s);
   return s;
 }
 
 [slugInput, nameInput, locInput, typeSelect, customTypeInput, currencyInput, descInput].forEach((el) => {
-  el.addEventListener("input", () => updateShareLink(slugInput.value));
-  el.addEventListener("change", () => updateShareLink(slugInput.value));
+  if (!el) return;
+  el.addEventListener("input", () => updateShareLink(slugInput ? slugInput.value : ""));
+  el.addEventListener("change", () => updateShareLink(slugInput ? slugInput.value : ""));
 });
 
 onAuthStateChanged(auth, (user) => {
   if (user) {
-    authStatus.textContent = user.email || "Signed in";
-    loginPanel.classList.add("hidden");
-    appPanel.classList.remove("hidden");
-    updateShareLink(slugInput.value);
+    if (authStatus) authStatus.textContent = user.email || "Signed in";
+    if (loginPanel) loginPanel.classList.add("hidden");
+    if (appPanel) appPanel.classList.remove("hidden");
+    updateShareLink(slugInput ? slugInput.value : "");
   } else {
-    authStatus.textContent = "Signed out";
-    loginPanel.classList.remove("hidden");
-    appPanel.classList.add("hidden");
+    if (authStatus) authStatus.textContent = "Signed out";
+    if (loginPanel) loginPanel.classList.remove("hidden");
+    if (appPanel) appPanel.classList.add("hidden");
   }
 });
 
-loginForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  loginMsg.className = "msg";
-  loginMsg.textContent = "Signing in...";
-  try {
-    await signInWithEmailAndPassword(
-      auth,
-      document.getElementById("email").value.trim(),
-      document.getElementById("password").value
-    );
-    loginMsg.textContent = "";
-  } catch (err) {
-    loginMsg.className = "msg err";
-    loginMsg.textContent = err.message;
-  }
-});
-
-logoutBtn.addEventListener("click", () => signOut(auth));
-
-saveVenueBtn.addEventListener("click", async () => {
-  const slug = cleanSlug();
-  venueMsg.className = "msg";
-  if (!slug) {
-    venueMsg.className = "msg err";
-    venueMsg.textContent = "Please enter a business slug.";
-    return;
-  }
-  venueMsg.textContent = "Saving business...";
-  const bizType = getBusinessType();
-  try {
-    await setDoc(doc(db, "venues", slug), {
-      slug,
-      name: nameInput.value.trim() || slug,
-      location: locInput.value.trim(),
-      businessType: bizType,
-      currency: currencyInput.value.trim(),
-      description: descInput.value.trim(),
-      adSummary: buildAdSummary(slug),
-      updatedAt: serverTimestamp()
-    }, { merge: true });
-    venueMsg.textContent = `Saved "${slug}".`;
-    await refreshItems(slug);
-    await refreshPeople(slug);
-  } catch (err) {
-    venueMsg.className = "msg err";
-    venueMsg.textContent = err.message;
-  }
-});
-
-loadItemsBtn.addEventListener("click", async () => {
-  const slug = cleanSlug();
-  venueMsg.className = "msg";
-  if (!slug) {
-    venueMsg.className = "msg err";
-    venueMsg.textContent = "Please enter a business slug first.";
-    return;
-  }
-  try {
-    const snap = await getDoc(doc(db, "venues", slug));
-    if (snap.exists()) {
-      const data = snap.data();
-      if (data.name) nameInput.value = data.name;
-      if (data.location) locInput.value = data.location;
-      if (data.currency) currencyInput.value = data.currency;
-      if (data.description) descInput.value = data.description;
-      if (data.businessType) {
-        const hasOption = Array.from(typeSelect.options).some((o) => o.value === data.businessType);
-        if (hasOption) {
-          typeSelect.value = data.businessType;
-          customTypeInput.value = "";
-        } else {
-          customTypeInput.value = data.businessType;
-        }
-      }
-      updateShareLink(slug);
+if (loginForm) {
+  loginForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (loginMsg) {
+      loginMsg.className = "msg";
+      loginMsg.textContent = "Signing in...";
     }
-    await refreshItems(slug);
-    await refreshPeople(slug);
-    venueMsg.textContent = `Loaded "${slug}".`;
-  } catch (err) {
-    venueMsg.className = "msg err";
-    venueMsg.textContent = err.message;
-  }
-});
+    try {
+      const emailVal = document.getElementById("email").value.trim();
+      const passVal = document.getElementById("password").value;
+      await signInWithEmailAndPassword(auth, emailVal, passVal);
+      if (loginMsg) loginMsg.textContent = "";
+    } catch (err) {
+      if (loginMsg) {
+        loginMsg.className = "msg err";
+        loginMsg.textContent = err.message;
+      }
+    }
+  });
+}
 
-itemForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const slug = cleanSlug();
-  itemMsg.className = "msg";
-  if (!slug) {
-    itemMsg.className = "msg err";
-    itemMsg.textContent = "Enter a business slug in Step 1 first.";
-    return;
-  }
-  itemMsg.textContent = "Adding item...";
-  try {
-    await setDoc(doc(db, "venues", slug), {
-      slug,
-      name: nameInput.value.trim() || slug,
-      updatedAt: serverTimestamp()
-    }, { merge: true });
+if (logoutBtn) {
+  logoutBtn.addEventListener("click", () => signOut(auth));
+}
 
-    await addDoc(collection(db, "venues", slug, "items"), {
-      name: itemNameInput.value.trim(),
-      price: itemPriceInput.value.trim(),
-      category: itemCatInput.value.trim() || getBusinessType(),
-      description: itemDescInput.value.trim(),
-      createdAt: serverTimestamp()
-    });
-    itemNameInput.value = "";
-    itemPriceInput.value = "";
-    itemCatInput.value = "";
-    itemDescInput.value = "";
-    itemMsg.textContent = "Item added.";
-    await refreshItems(slug);
-  } catch (err) {
-    itemMsg.className = "msg err";
-    itemMsg.textContent = err.message;
-  }
-});
-
-personForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const slug = cleanSlug();
-  personMsg.className = "msg";
-  if (!slug) {
-    personMsg.className = "msg err";
-    personMsg.textContent = "Enter a business slug in Step 1 first.";
-    return;
-  }
-  personMsg.textContent = "Saving featured person...";
-  try {
-    await setDoc(doc(db, "venues", slug), {
-      slug,
-      name: nameInput.value.trim() || slug,
-      updatedAt: serverTimestamp()
-    }, { merge: true });
-
-    await addDoc(collection(db, "venues", slug, "people"), {
-      name: personNameInput.value.trim(),
-      role: personRoleInput.value.trim(),
-      adText: personAdInput.value.trim(),
-      createdAt: serverTimestamp()
-    });
-    personNameInput.value = "";
-    personRoleInput.value = "";
-    personAdInput.value = "";
-    personMsg.textContent = "Featured person saved.";
-    await refreshPeople(slug);
-  } catch (err) {
-    personMsg.className = "msg err";
-    personMsg.textContent = err.message;
-  }
-});
-
-start30mBtn.addEventListener("click", async () => {
-  const slug = cleanSlug();
-  const endTime = Date.now() + 30 * 60 * 1000;
-  if (timerInterval) clearInterval(timerInterval);
-  function tick() {
-    const rem = Math.max(0, endTime - Date.now());
-    const sec = Math.floor(rem / 1000);
-    const mm = String(Math.floor(sec / 60)).padStart(2, "0");
-    const ss = String(sec % 60).padStart(2, "0");
-    launchTimerEl.textContent = rem > 0 ? `${mm}:${ss} Left (30m)` : "30m Complete";
-  }
-  tick();
-  timerInterval = setInterval(tick, 1000);
-
-  if (slug) {
+if (saveVenueBtn) {
+  saveVenueBtn.addEventListener("click", async () => {
+    const slug = cleanSlug();
+    if (venueMsg) venueMsg.className = "msg";
+    if (!slug) {
+      if (venueMsg) {
+        venueMsg.className = "msg err";
+        venueMsg.textContent = "Please enter a business slug.";
+      }
+      return;
+    }
+    if (venueMsg) venueMsg.textContent = "Saving business...";
+    const bizType = getBusinessType();
     try {
       await setDoc(doc(db, "venues", slug), {
         slug,
-        launchWindowMinutes: 30,
-        launchStartedAt: Date.now(),
-        launchReadyBy: endTime,
-        adSummary: buildAdSummary(slug)
+        name: (nameInput && nameInput.value.trim()) || slug,
+        location: locInput ? locInput.value.trim() : "",
+        businessType: bizType,
+        currency: currencyInput ? currencyInput.value.trim() : "",
+        description: descInput ? descInput.value.trim() : "",
+        adSummary: buildAdSummary(slug),
+        updatedAt: serverTimestamp()
       }, { merge: true });
-      pkgMsg.textContent = `30-minute timer started for "${slug}".`;
+      if (venueMsg) venueMsg.textContent = `Saved "${slug}".`;
+      await refreshItems(slug);
+      await refreshPeople(slug);
     } catch (err) {
-      pkgMsg.textContent = `Timer running locally (${err.message}).`;
+      if (venueMsg) {
+        venueMsg.className = "msg err";
+        venueMsg.textContent = err.message;
+      }
     }
-  } else {
-    pkgMsg.textContent = "30-minute timer started.";
-  }
-});
+  });
+}
 
-copyPkgBtn.addEventListener("click", async () => {
-  const slug = sanitizeSlug(slugInput.value) || "your-business";
-  const payload = `${buildAdSummary(slug)}\nWebsite: ${getVenueUrl(slug)}`;
-  try {
-    await navigator.clipboard.writeText(payload);
-    pkgMsg.textContent = "Advertisement and website link copied.";
-  } catch (_) {
-    pkgMsg.textContent = "Copy manually from the preview above.";
-  }
-  setTimeout(() => { pkgMsg.textContent = ""; }, 2500);
-});
+if (loadItemsBtn) {
+  loadItemsBtn.addEventListener("click", async () => {
+    const slug = cleanSlug();
+    if (venueMsg) venueMsg.className = "msg";
+    if (!slug) {
+      if (venueMsg) {
+        venueMsg.className = "msg err";
+        venueMsg.textContent = "Please enter a business slug first.";
+      }
+      return;
+    }
+    try {
+      const snap = await getDoc(doc(db, "venues", slug));
+      if (snap.exists()) {
+        const data = snap.data();
+        if (data.name && nameInput) nameInput.value = data.name;
+        if (data.location && locInput) locInput.value = data.location;
+        if (data.currency && currencyInput) currencyInput.value = data.currency;
+        if (data.description && descInput) descInput.value = data.description;
+        if (data.businessType && typeSelect && customTypeInput) {
+          const hasOption = Array.from(typeSelect.options).some((o) => o.value === data.businessType);
+          if (hasOption) {
+            typeSelect.value = data.businessType;
+            customTypeInput.value = "";
+          } else {
+            customTypeInput.value = data.businessType;
+          }
+        }
+        updateShareLink(slug);
+      }
+      await refreshItems(slug);
+      await refreshPeople(slug);
+      if (venueMsg) venueMsg.textContent = `Loaded "${slug}".`;
+    } catch (err) {
+      if (venueMsg) {
+        venueMsg.className = "msg err";
+        venueMsg.textContent = err.message;
+      }
+    }
+  });
+}
+
+if (itemForm) {
+  itemForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const slug = cleanSlug();
+    if (itemMsg) itemMsg.className = "msg";
+    if (!slug) {
+      if (itemMsg) {
+        itemMsg.className = "msg err";
+        itemMsg.textContent = "Enter a business slug in Step 1 first.";
+      }
+      return;
+    }
+    if (itemMsg) itemMsg.textContent = "Adding item...";
+    try {
+      await setDoc(doc(db, "venues", slug), {
+        slug,
+        name: (nameInput && nameInput.value.trim()) || slug,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+
+      await addDoc(collection(db, "venues", slug, "items"), {
+        name: itemNameInput.value.trim(),
+        price: itemPriceInput.value.trim(),
+        category: itemCatInput.value.trim() || getBusinessType(),
+        description: itemDescInput.value.trim(),
+        createdAt: serverTimestamp()
+      });
+      itemNameInput.value = "";
+      itemPriceInput.value = "";
+      itemCatInput.value = "";
+      itemDescInput.value = "";
+      if (itemMsg) itemMsg.textContent = "Item added.";
+      await refreshItems(slug);
+    } catch (err) {
+      if (itemMsg) {
+        itemMsg.className = "msg err";
+        itemMsg.textContent = err.message;
+      }
+    }
+  });
+}
+
+if (personForm) {
+  personForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const slug = cleanSlug();
+    if (personMsg) personMsg.className = "msg";
+    if (!slug) {
+      if (personMsg) {
+        personMsg.className = "msg err";
+        personMsg.textContent = "Enter a business slug in Step 1 first.";
+      }
+      return;
+    }
+    if (personMsg) personMsg.textContent = "Saving featured person...";
+    try {
+      await setDoc(doc(db, "venues", slug), {
+        slug,
+        name: (nameInput && nameInput.value.trim()) || slug,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+
+      await addDoc(collection(db, "venues", slug, "people"), {
+        name: personNameInput.value.trim(),
+        role: personRoleInput.value.trim(),
+        adText: personAdInput.value.trim(),
+        createdAt: serverTimestamp()
+      });
+      personNameInput.value = "";
+      personRoleInput.value = "";
+      personAdInput.value = "";
+      if (personMsg) personMsg.textContent = "Featured person saved.";
+      await refreshPeople(slug);
+    } catch (err) {
+      if (personMsg) {
+        personMsg.className = "msg err";
+        personMsg.textContent = err.message;
+      }
+    }
+  });
+}
+
+if (start30mBtn) {
+  start30mBtn.addEventListener("click", async () => {
+    const slug = cleanSlug();
+    const endTime = Date.now() + 30 * 60 * 1000;
+    if (timerInterval) clearInterval(timerInterval);
+    function tick() {
+      const rem = Math.max(0, endTime - Date.now());
+      const sec = Math.floor(rem / 1000);
+      const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+      const ss = String(sec % 60).padStart(2, "0");
+      if (launchTimerEl) {
+        launchTimerEl.textContent = rem > 0 ? `${mm}:${ss} Left (30m)` : "30m Complete";
+      }
+    }
+    tick();
+    timerInterval = setInterval(tick, 1000);
+
+    if (slug) {
+      try {
+        await setDoc(doc(db, "venues", slug), {
+          slug,
+          launchWindowMinutes: 30,
+          launchStartedAt: Date.now(),
+          launchReadyBy: endTime,
+          adSummary: buildAdSummary(slug)
+        }, { merge: true });
+        if (pkgMsg) pkgMsg.textContent = `30-minute timer started for "${slug}".`;
+      } catch (err) {
+        if (pkgMsg) pkgMsg.textContent = `Timer running locally (${err.message}).`;
+      }
+    } else if (pkgMsg) {
+      pkgMsg.textContent = "30-minute timer started.";
+    }
+  });
+}
+
+if (copyPkgBtn) {
+  copyPkgBtn.addEventListener("click", async () => {
+    const slug = sanitizeSlug(slugInput ? slugInput.value : "") || "your-business";
+    const payload = `${buildAdSummary(slug)}
+Website: ${getVenueUrl(slug)}`;
+    try {
+      await navigator.clipboard.writeText(payload);
+      if (pkgMsg) pkgMsg.textContent = "Advertisement and website link copied.";
+    } catch (_) {
+      if (pkgMsg) pkgMsg.textContent = "Copy manually from the preview above.";
+    }
+    setTimeout(() => { if (pkgMsg) pkgMsg.textContent = ""; }, 2500);
+  });
+}
 
 async function refreshItems(slug) {
+  if (!adminItemsList) return;
   adminItemsList.innerHTML = `<div class="muted">Loading items...</div>`;
   try {
     const snap = await getDocs(collection(db, "venues", slug, "items"));
@@ -630,4 +673,47 @@ async function refreshItems(slug) {
       adminItemsList.appendChild(row);
     });
   } catch (err) {
-    admin
+    adminItemsList.innerHTML = `<div class="msg err">${escapeHtml(err.message)}</div>`;
+  }
+}
+
+async function refreshPeople(slug) {
+  if (!adminPeopleList) return;
+  adminPeopleList.innerHTML = "";
+  try {
+    const snap = await getDocs(collection(db, "venues", slug, "people"));
+    if (snap.empty) return;
+    snap.forEach((docSnap) => {
+      const d = docSnap.data();
+      const row = document.createElement("div");
+      row.className = "list-item";
+      row.innerHTML = `
+        <div>
+          <strong>${escapeHtml(d.name || "Team Member")}</strong>
+          <div class="muted" style="margin-bottom:0;">${escapeHtml(d.role || "")}${d.role && d.adText ? " · " : ""}${escapeHtml(d.adText || "")}</div>
+        </div>
+        <button type="button" class="danger" data-id="${docSnap.id}">Delete</button>
+      `;
+      row.querySelector("button").addEventListener("click", async () => {
+        await deleteDoc(doc(db, "venues", slug, "people", docSnap.id));
+        await refreshPeople(slug);
+      });
+      adminPeopleList.appendChild(row);
+    });
+  } catch (_) {}
+}
+
+function escapeHtml(str) {
+  return String(str || "").replace(/[&<>"']/g, (m) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[m]));
+}
+
+updateShareLink(slugInput ? slugInput.value : "");
+</script>
+</body>
+</html>
