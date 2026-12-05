@@ -1,351 +1,139 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>BizSupport - 30-Minute Business Launch</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design that sells while you sleep.</title>
 <style>
-:root {
-  --bg: #09090d;
-  --surface: #121218;
-  --surface-elevated: #181822;
-  --border: #272736;
-  --border-highlight: #3b3552;
-  --text: #f7f7fb;
-  --muted: #a1a1b5;
-  --saffron: #ff7a1a;
-  --gold: #facc15;
-  --purple: #a855f7;
-  --neon-green: #39ff14;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  background: radial-gradient(circle at top right, rgba(168, 85, 247, 0.14), transparent 45%),
-              radial-gradient(circle at top left, rgba(255, 122, 26, 0.14), transparent 40%),
-              var(--bg);
-  color: var(--text);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  padding: 20px 16px 48px;
-  line-height: 1.55;
-}
-.wrap {
-  max-width: 760px;
-  margin: 0 auto;
-}
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-.brand {
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--saffron);
-}
-.nav-links {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.nav-btn {
-  display: inline-block;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 8px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--border-highlight);
-  background: var(--surface);
-  color: var(--text);
-}
-.nav-btn.primary {
-  background: var(--saffron);
-  border-color: var(--saffron);
-  color: #09090d;
-}
-.hero {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 24px 20px;
-  margin-bottom: 18px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-}
-.eyebrow {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--neon-green);
-  margin-bottom: 8px;
-}
-h1 {
-  font-size: 28px;
-  font-weight: 800;
-  color: var(--text);
-  letter-spacing: -0.02em;
-  margin-bottom: 10px;
-}
-.lead {
-  color: var(--muted);
-  font-size: 15px;
-  margin-bottom: 18px;
-}
-.cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.btn {
-  display: inline-block;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 11px 16px;
-  border-radius: 10px;
-  border: 1px solid var(--saffron);
-  background: var(--saffron);
-  color: #09090d;
-  cursor: pointer;
-}
-.btn.secondary {
-  background: var(--surface-elevated);
-  border-color: var(--border-highlight);
-  color: var(--gold);
-}
-.section {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 20px;
-  margin-bottom: 18px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-}
-h2 {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--gold);
-  margin-bottom: 6px;
-}
-.sub {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 14px;
-}
-.cards {
-  display: grid;
-  gap: 12px;
-}
-.card {
-  background: var(--surface-elevated);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 14px;
-}
-.card-step {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--purple);
-  margin-bottom: 4px;
-}
-.card-title {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 4px;
-}
-.card-text {
-  font-size: 13px;
-  color: var(--muted);
-}
-.lookup-row {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-input {
-  flex: 1 1 220px;
-  background: var(--surface-elevated);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 11px 14px;
-  font-size: 14px;
-}
-input:focus {
-  outline: none;
-  border-color: var(--saffron);
-}
-.dir-list {
-  display: grid;
-  gap: 10px;
-}
-.dir-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  background: var(--surface-elevated);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 12px 14px;
-}
-.dir-name {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text);
-}
-.dir-meta {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 2px;
-}
-.open-link {
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--neon-green);
-  border: 1px solid rgba(57, 255, 20, 0.45);
-  background: rgba(57, 255, 20, 0.08);
-  padding: 7px 12px;
-  border-radius: 8px;
-}
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--ink:#0A0A0A;--accent:#EF6237;--muted:#6B6B6B;--line:#E8E8E8;--bg:#FFFFFF;--card:#111111}
+  body{font-family:"Google Sans","Product Sans",Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  .stage{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:54px 20px 0;text-align:center;overflow:hidden}
+  .stage:before{content:"";position:absolute;inset:0;background:radial-gradient(720px 360px at 50% -40px, rgba(239,98,55,.10), transparent 65%),radial-gradient(900px 500px at 50% 115%, rgba(10,10,10,.06), transparent 60%);pointer-events:none}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:#FFF;border:1px solid #EDEDED;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;letter-spacing:.01em;box-shadow:0 6px 22px rgba(0,0,0,.06);position:relative;z-index:2}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(239,98,55,.14)}
+  h1{font-size:clamp(52px,9.2vw,108px);line-height:.98;letter-spacing:-.055em;font-weight:600;margin:28px 0 0;position:relative;z-index:2}
+  h1 .line{display:block;overflow:hidden;padding:0.08em 0.12em;margin:-0.08em 0}
+  h1 .word{display:inline-block;will-change:transform,filter,opacity}
+  h1 .word.sells{position:relative;color:var(--ink)}
+  .underline{position:absolute;left:0;right:0;bottom:0.08em;height:.09em;background:var(--accent);border-radius:99px;transform-origin:left center;transform:scaleX(0);display:block}
+  .copy{margin:26px auto 0;max-width:560px;font-size:clamp(16px,2vw,19px);line-height:1.55;color:var(--muted);font-weight:400;position:relative;z-index:2}
+  .copy b{color:var(--ink);font-weight:600}
+  .actions{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;position:relative;z-index:2}
+  .btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:600;border-radius:999px;padding:15px 24px;font-size:15px;display:inline-flex;align-items:center;gap:9px;transition:transform .18s ease, box-shadow .18s ease}
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:var(--ink);color:#fff;position:relative;overflow:hidden;box-shadow:0 12px 28px rgba(10,10,10,.18)}
+  .btn-primary:hover{transform:translateY(-1px)}
+  .btn-primary .shine{position:absolute;top:0;bottom:0;width:42%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);pointer-events:none}
+  .btn-ghost{background:#fff;color:var(--ink);border:1px solid #D9D9D9}
+  .btn-ghost:hover{border-color:#BDBDBD;transform:translateY(-1px)}
+  .play{width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:9px}
+  .persp{position:relative;width:min(920px,94vw);margin-top:52px;perspective:1200px;z-index:1;flex:1;display:flex;align-items:flex-end;justify-content:center}
+  .card{width:100%;background:var(--card);color:#fff;border-radius:20px 20px 0 0;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.28),0 4px 18px rgba(0,0,0,.12);transform-origin:50% 100%;will-change:transform,opacity;text-align:left}
+  .card-top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 14px;border-bottom:1px solid rgba(255,255,255,.10)}
+  .dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:#2E2E2E;display:block}.dots i:first-child{background:#FF5F57}.dots i:nth-child(2){background:#FEBC2E}.dots i:nth-child(3){background:#28C840}
+  .url{font-size:12px;color:#9A9A9A;background:#1E1E1E;border:1px solid #2A2A2A;padding:6px 12px;border-radius:999px}
+  .live{font-size:12px;font-weight:700;color:#7CFFB2;display:flex;gap:6px;align-items:center}.live:before{content:"";width:7px;height:7px;border-radius:50%;background:#2EEA8A}
+  .card-body{padding:22px 22px 0;display:grid;grid-template-columns:1.25fr .9fr;gap:18px}
+  .kpi-row{display:flex;gap:12px}
+  .kpi{flex:1;background:#1B1B1B;border:1px solid #262626;border-radius:14px;padding:14px}
+  .kpi small{color:#9A9A9A;font-size:11px;letter-spacing:.06em;text-transform:uppercase}.kpi strong{display:block;font-size:22px;margin:6px 0 2px;letter-spacing:-.02em}.kpi span{font-size:12px;color:#7CFFB2}
+  .kpi span.down{color:#FF8A7A}
+  .chart{margin-top:14px;background:#1B1B1B;border:1px solid #262626;border-radius:14px;padding:16px}
+  .chart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.chart-head strong{font-size:14px}.chart-head em{font-style:normal;font-size:12px;color:#9A9A9A}
+  .bars{display:flex;align-items:flex-end;gap:10px;height:92px}
+  .bars i{flex:1;border-radius:6px 6px 2px 2px;background:#2A2A2A;display:block;min-height:18px}
+  .bars i.hot{background:var(--accent)}
+  .side{background:#1B1B1B;border:1px solid #262626;border-radius:14px;padding:16px}
+  .side h3{font-size:14px;margin-bottom:14px}.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #262626;font-size:13px}.row:first-of-type{border:0;padding-top:0}
+  .ava{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;flex-shrink:0}
+  .a1{background:#FFD9C8;color:#7A2E0F}.a2{background:#D8E8FF;color:#1A3A6A}.a3{background:#D6F5E0;color:#0E4A24}
+  .row small{display:block;color:#9A9A9A;font-size:11px}
+  .pill{margin-left:auto;font-size:11px;font-weight:700;padding:5px 8px;border-radius:999px;background:#233A2C;color:#7CFFB2}
+  .pill.warn{background:#3A2A22;color:#FFB59E}
+  .bottom{height:22px}
+  @media(max-width:640px){.card-body{grid-template-columns:1fr}.side{display:none}.stage{padding-top:36px}h1{font-size:58px}.persp{margin-top:38px}.card{border-radius:16px 16px 0 0}}
+
+  /* ---- Animation states ---- */
+  .badge,.copy,.actions,.card,h1 .word{opacity:0}
+  .badge{transform:translateY(16px)}
+  h1 .word{transform:translateY(28px);filter:blur(14px)}
+  .copy{transform:translateY(12px)}
+  .actions .btn{transform:scale(.6);opacity:0}
+  .card{transform:translateY(260px) rotateX(30deg);opacity:0}
+  .playing .badge{animation:badgeIn .6s cubic-bezier(.22,1,.36,1) forwards}
+  .playing h1 .word{animation:wordIn .85s cubic-bezier(.22,1,.36,1) forwards}
+  .playing h1 .word:nth-child(1){animation-delay:.15s}
+  .playing h1 .word:nth-child(2){animation-delay:.24s}
+  .playing h1 .word:nth-child(3){animation-delay:.33s}
+  .playing h1 .word:nth-child(4){animation-delay:.42s}
+  .playing h1 .word:nth-child(5){animation-delay:.51s}
+  .playing h1 .word:nth-child(6){animation-delay:.60s}
+  .playing .underline{animation:draw .55s cubic-bezier(.22,1,.36,1) forwards;animation-delay:1.05s}
+  .playing .copy{animation:copyIn .7s cubic-bezier(.22,1,.36,1) forwards;animation-delay:1.25s}
+  .playing .actions .btn{animation:btnIn .65s cubic-bezier(.34,1.56,.64,1) forwards}
+  .playing .actions .btn:nth-child(1){animation-delay:1.55s}
+  .playing .actions .btn:nth-child(2){animation-delay:1.68s}
+  .playing .card{animation:cardIn 1.05s cubic-bezier(.22,1,.36,1) forwards;animation-delay:1.85s}
+  .playing .btn-primary .shine{animation:shine .9s ease forwards;animation-delay:2.75s}
+  @keyframes badgeIn{to{opacity:1;transform:translateY(0)}}
+  @keyframes wordIn{to{opacity:1;transform:translateY(0);filter:blur(0)}}
+  @keyframes draw{to{transform:scaleX(1)}}
+  @keyframes copyIn{to{opacity:1;transform:translateY(0)}}
+  @keyframes btnIn{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+  @keyframes cardIn{to{opacity:1;transform:translateY(0) rotateX(0)}}
+  @keyframes shine{from{left:-60%}to{left:130%}}
+  @media (prefers-reduced-motion: reduce){
+    .badge,.copy,.actions,.card,h1 .word,.actions .btn{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
+    .underline{transform:scaleX(1)!important}
+    .btn-primary .shine{display:none}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="topbar">
-    <div class="brand">BizSupport Global</div>
-    <div class="nav-links">
-      <a href="./venue.html" class="nav-btn">Business Page</a>
-      <a href="./admin.html" class="nav-btn primary">Admin Console</a>
-    </div>
+<main class="stage" id="stage">
+  <div class="badge"><span class="dot"></span> New &middot; AI-built landing pages</div>
+  <h1 aria-label="Design that sells while you sleep.">
+    <span class="line"><span class="word">Design</span> <span class="word">that</span></span>
+    <span class="line"><span class="word sells">sells<span class="underline"></span></span> <span class="word">while</span></span>
+    <span class="line"><span class="word">you</span> <span class="word">sleep.</span></span>
+  </h1>
+  <p class="copy">Tell us about your business. We build a page that looks <b>trusted</b>, loads fast, and turns visitors into customers &mdash; even at 3am.</p>
+  <div class="actions">
+    <button class="btn btn-primary" type="button">Start free <span aria-hidden="true">&rarr;</span><span class="shine"></span></button>
+    <button class="btn btn-ghost" type="button"><span class="play">&#9654;</span> Watch demo</button>
   </div>
-
-  <div class="hero">
-    <div class="eyebrow">30-Minute Launch Package</div>
-    <h1>Website, QR Code and Advertisement Ready in 30 Minutes</h1>
-    <p class="lead">Built for businesses worldwide. Register details, list what you sell or feature a key person, and launch with a ready-to-use website, scannable QR code, and shareable advertisement.</p>
-    <div class="cta-row">
-      <a href="./admin.html" class="btn">Open Admin Onboarding</a>
-      <a href="#directory" class="btn secondary">Browse Business Pages</a>
-    </div>
-  </div>
-
-  <div class="section">
-    <h2>How the 30-Minute Launch Works</h2>
-    <p class="sub">Every business receives a complete digital starter kit prepared within a 30-minute window.</p>
-    <div class="cards">
-      <div class="card">
-        <div class="card-step">Deliverable 01</div>
-        <div class="card-title">Ready-to-Use Business Website</div>
-        <div class="card-text">Published at /venue.html?venue=your-slug with business location, category, currency, offerings, and featured people.</div>
-      </div>
-      <div class="card">
-        <div class="card-step">Deliverable 02</div>
-        <div class="card-title">QR Code for Menu and Details</div>
-        <div class="card-text">Scannable QR code linked directly to your live business page for counters, tables, flyers, or packaging.</div>
-      </div>
-      <div class="card">
-        <div class="card-step">Deliverable 03</div>
-        <div class="card-title">Business Advertisement Copy</div>
-        <div class="card-text">Ready-to-share promotional text combining business details, highlights, and direct website link.</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="section" id="directory">
-    <h2>Open a Business Page by Slug</h2>
-    <p class="sub">Enter a business slug to jump straight to its public page, or select a saved business below.</p>
-    <form id="slug-jump-form" class="lookup-row" style="margin-bottom:14px;">
-      <input id="slug-jump-input" type="text" placeholder="Enter slug (e.g. global-roasters)" required />
-      <button type="submit" class="btn">View Page</button>
-    </form>
-    <div class="dir-list" id="venues-directory">
-      <div class="dir-meta">Loading registered businesses...</div>
-    </div>
-  </div>
-</div>
-
-<script type="module">
-import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-import { firebaseConfig } from "./firebase-config.js";
-
-const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
-const jumpForm = document.getElementById("slug-jump-form");
-const jumpInput = document.getElementById("slug-jump-input");
-const dirEl = document.getElementById("venues-directory");
-
-function sanitizeSlug(raw) {
-  return (raw || "")
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9-]/g, "-")
-    .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "");
-}
-
-function escapeHtml(str) {
-  return String(str || "").replace(/[&<>"']/g, (m) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[m]));
-}
-
-if (jumpForm) {
-  jumpForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const clean = sanitizeSlug(jumpInput ? jumpInput.value : "");
-    if (!clean) return;
-    window.location.href = `./venue.html?venue=${encodeURIComponent(clean)}`;
-  });
-}
-
-async function loadDirectory() {
-  if (!dirEl) return;
-  try {
-    const snap = await getDocs(collection(db, "venues"));
-    if (snap.empty) {
-      dirEl.innerHTML = `<div class="dir-meta">No businesses published yet. Use Admin Console to add the first business.</div>`;
-      return;
-    }
-    dirEl.innerHTML = "";
-    snap.forEach((docSnap) => {
-      const d = docSnap.data();
-      const slug = d.slug || docSnap.id;
-      const name = d.name || slug;
-      const metaParts = [d.businessType, d.location, d.currency].filter(Boolean).join(" | ");
-      const item = document.createElement("div");
-      item.className = "dir-item";
-      item.innerHTML = `
+  <div class="persp">
+    <section class="card" aria-label="Product dashboard preview">
+      <div class="card-top"><div class="dots"><i></i><i></i><i></i></div><div class="url">yourbusiness.advertisefree.com</div><div class="live">LIVE</div></div>
+      <div class="card-body">
         <div>
-          <div class="dir-name">${escapeHtml(name)}</div>
-          <div class="dir-meta">${escapeHtml(metaParts || slug)}</div>
+          <div class="kpi-row">
+            <div class="kpi"><small>Visitors</small><strong>12,482</strong><span>&uarr; 38% this week</span></div>
+            <div class="kpi"><small>Leads</small><strong>1,204</strong><span>&uarr; 52% this week</span></div>
+            <div class="kpi"><small>Sales</small><strong>$8,940</strong><span class="down">&darr; 4% today</span></div>
+          </div>
+          <div class="chart"><div class="chart-head"><strong>Sales this week</strong><em>Updated just now</em></div><div class="bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:82%"></i><i class="hot" style="height:100%"></i></div></div>
         </div>
-        <a class="open-link" href="./venue.html?venue=${encodeURIComponent(slug)}">Open Page</a>
-      `;
-      dirEl.appendChild(item);
-    });
-  } catch (_) {
-    dirEl.innerHTML = `<div class="dir-meta">Enter a business slug above to open a business page directly.</div>`;
+        <aside class="side"><h3>New enquiries</h3><div class="row"><span class="ava a1">AM</span><div><strong>Aisha M.</strong><small>Restaurant &middot; Dubai</small></div><span class="pill">New</span></div><div class="row"><span class="ava a2">JK</span><div><strong>James K.</strong><small>Salon &middot; London</small></div><span class="pill warn">Hot</span></div><div class="row"><span class="ava a3">RS</span><div><strong>Ravi S.</strong><small>Tours &middot; Pattaya</small></div><span class="pill">New</span></div></aside>
+      </div>
+      <div class="bottom"></div>
+    </section>
+  </div>
+</main>
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced){ stage.classList.add('playing'); return; }
+  function play(){
+    stage.classList.remove('playing');
+    void stage.offsetWidth;
+    stage.classList.add('playing');
   }
-}
-
-loadDirectory();
+  play();
+  setInterval(play, 7000);
+})();
 </script>
 </body>
 </html>
