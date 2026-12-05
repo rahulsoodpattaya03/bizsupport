@@ -455,6 +455,81 @@
       setTimeout(() => { msgEl.textContent = ""; }, 2000);
     });
   })();
+</script><div id="promoQrCard" style="background:#141418;border:1px solid #2e2a3b;border-radius:14px;padding:16px;margin-top:16px;color:#f5f5f7;font-family:system-ui,-apple-system,sans-serif;">
+  <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#ff8c1a;font-weight:700;">Scan &amp; Explore</div>
+  <div id="promoAdHeadline" style="font-size:17px;font-weight:700;color:#ffd166;margin:4px 0 6px;">Instant Digital Menu &amp; Business Info</div>
+  <div id="promoBizDetails" style="font-size:13px;color:#d8b4fe;margin-bottom:12px;">Pattaya • Any Business • Open Daily</div>
+
+  <div style="display:flex;justify-content:center;margin-bottom:12px;">
+    <div style="background:#ffffff;padding:10px;border-radius:10px;border:2px solid #ff8c1a;">
+      <img id="promoQrImg" src="" alt="Promo QR Code" width="180" height="180" style="display:block;width:180px;height:180px;" />
+    </div>
+  </div>
+
+  <div id="promoSiteUrl" style="background:#0c0c10;border:1px solid #262632;border-radius:8px;padding:8px 10px;font-size:12px;color:#39ff14;word-break:break-all;margin-bottom:10px;"></div>
+
+  <button type="button" id="promoCopyBtn" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ffd166;background:#1f1b12;color:#ffd166;font-weight:600;cursor:pointer;">
+    Copy Website Link
+  </button>
+  <div id="promoStatusMsg" style="font-size:12px;color:#39ff14;margin-top:8px;min-height:16px;"></div>
+</div>
+
+<script>
+  (function () {
+    const baseUrl = "https://bizsupport-xi.vercel.app/venue.html?venue=";
+    const slugInput = document.getElementById("bizSlugInput") || document.querySelector('input[id*="slug" i], input[name*="slug" i]');
+    const nameInput = document.getElementById("bizNameInput");
+    const typeSelect = document.getElementById("bizTypeSelect");
+    const customTypeInput = document.getElementById("bizCustomTypeInput");
+    const noteInput = document.getElementById("sellItemNote");
+
+    const headlineEl = document.getElementById("promoAdHeadline");
+    const detailsEl = document.getElementById("promoBizDetails");
+    const qrImgEl = document.getElementById("promoQrImg");
+    const urlEl = document.getElementById("promoSiteUrl");
+    const copyBtnEl = document.getElementById("promoCopyBtn");
+    const statusEl = document.getElementById("promoStatusMsg");
+
+    function cleanSlug(raw) {
+      return (raw || "test-cafe-pattaya")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9-]/g, "-")
+        .replace(/-+/g, "-")
+        .replace(/^-|-$/g, "") || "test-cafe-pattaya";
+    }
+
+    function updatePromoCard() {
+      const slug = cleanSlug(slugInput ? slugInput.value : "");
+      const bizName = (nameInput && nameInput.value.trim()) || slug;
+      const bizType = (customTypeInput && customTypeInput.value.trim()) || (typeSelect && typeSelect.value) || "Business";
+      const adText = (noteInput && noteInput.value.trim()) || "Scan to view items, pricing & details";
+      const fullUrl = baseUrl + encodeURIComponent(slug);
+
+      headlineEl.textContent = adText;
+      detailsEl.textContent = `${bizName} • ${bizType}`;
+      urlEl.textContent = fullUrl;
+      qrImgEl.src = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=12&data=" + encodeURIComponent(fullUrl);
+    }
+
+    [slugInput, nameInput, typeSelect, customTypeInput, noteInput].forEach((el) => {
+      if (!el) return;
+      el.addEventListener("input", updatePromoCard);
+      el.addEventListener("change", updatePromoCard);
+    });
+
+    copyBtnEl.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(urlEl.textContent);
+        statusEl.textContent = "Website link copied.";
+      } catch (_) {
+        statusEl.textContent = "Long-press the link above to copy.";
+      }
+      setTimeout(() => { statusEl.textContent = ""; }, 2000);
+    });
+
+    updatePromoCard();
+  })();
 </script>
 </body>
 </html>
