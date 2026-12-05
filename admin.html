@@ -6,104 +6,191 @@
 <title>Admin - Venue &amp; Business Manager</title>
 <style>
 :root {
-  --bg: #0c0a09;
-  --card: #171412;
-  --border: #2c2520;
-  --text: #f5f5f4;
-  --muted: #a8a29e;
-  --accent: #f97316;
-  --gold: #eab308;
+  --bg: #09090d;
+  --surface: #121218;
+  --surface-elevated: #181822;
+  --border: #272736;
+  --border-highlight: #3b3552;
+  --text: #f7f7fb;
+  --muted: #a1a1b5;
+  --saffron: #ff7a1a;
+  --gold: #facc15;
   --purple: #a855f7;
-  --green: #22c55e;
+  --neon-green: #39ff14;
   --danger: #ef4444;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  background: var(--bg);
+  background: radial-gradient(circle at top right, rgba(168, 85, 247, 0.12), transparent 45%),
+              radial-gradient(circle at top left, rgba(255, 122, 26, 0.12), transparent 40%),
+              var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  padding: 20px 16px 40px;
+  line-height: 1.55;
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.header-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
   padding: 20px;
-  line-height: 1.5;
-}
-.wrap { max-width: 680px; margin: 0 auto; }
-h1 { font-size: 24px; color: var(--accent); margin-bottom: 6px; }
-h2 { font-size: 18px; color: var(--gold); margin-bottom: 12px; }
-.muted { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
-.box {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 18px;
   margin-bottom: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
 }
-label {
-  display: block;
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 5px;
-  margin-top: 12px;
-}
-label:first-child { margin-top: 0; }
-input, textarea, select {
-  width: 100%;
-  background: #0c0a09;
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 11px 12px;
-  font-size: 15px;
-  font-family: inherit;
-}
-input:focus, textarea:focus, select:focus {
-  outline: none;
-  border-color: var(--accent);
-}
-button {
-  margin-top: 14px;
-  background: var(--accent);
-  color: #0c0a09;
-  font-weight: 700;
-  border: none;
-  border-radius: 8px;
-  padding: 11px 16px;
-  font-size: 15px;
-  cursor: pointer;
-}
-button.secondary {
-  background: transparent;
-  color: var(--text);
-  border: 1px solid var(--border);
-  margin-left: 8px;
-}
-button.danger {
-  background: transparent;
-  color: var(--danger);
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  padding: 6px 10px;
-  font-size: 13px;
-  margin-top: 0;
-}
-.msg {
-  margin-top: 12px;
-  font-size: 14px;
-  color: var(--green);
-  min-height: 20px;
-}
-.err { color: var(--danger); }
 .topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
+  gap: 12px;
+}
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--saffron);
+  margin-bottom: 4px;
+}
+h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.section-sub {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+.box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+.step-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--saffron);
+  margin-bottom: 4px;
+}
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+  margin-top: 14px;
+}
+label:first-child {
+  margin-top: 0;
+}
+input, textarea, select {
+  width: 100%;
+  background: var(--surface-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--saffron);
+  box-shadow: 0 0 0 3px rgba(255, 122, 26, 0.18);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 16px;
+  margin-top: 16px;
+}
+button {
+  background: var(--saffron);
+  color: #09090d;
+  font-weight: 700;
+  border: 1px solid var(--saffron);
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+}
+button:hover {
+  opacity: 0.94;
+}
+button:active {
+  transform: scale(0.99);
+}
+button.secondary {
+  background: var(--surface-elevated);
+  color: var(--text);
+  border: 1px solid var(--border-highlight);
+}
+button.accent-green {
+  background: rgba(57, 255, 20, 0.12);
+  color: var(--neon-green);
+  border: 1px solid var(--neon-green);
+}
+button.accent-gold {
+  background: rgba(250, 204, 21, 0.12);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+button.danger {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  padding: 7px 12px;
+  font-size: 12px;
+}
+.msg {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--neon-green);
+  min-height: 20px;
+}
+.err {
+  color: var(--danger);
 }
 .badge {
   font-size: 12px;
+  font-weight: 700;
   color: var(--purple);
-  border: 1px solid rgba(168, 85, 247, 0.4);
-  padding: 4px 10px;
+  background: rgba(168, 85, 247, 0.12);
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  padding: 5px 12px;
   border-radius: 999px;
+}
+.badge.timer-active {
+  color: var(--neon-green);
+  background: rgba(57, 255, 20, 0.12);
+  border-color: var(--neon-green);
 }
 .list-item {
   border-top: 1px solid var(--border);
@@ -113,44 +200,77 @@ button.danger {
   align-items: center;
   gap: 12px;
 }
-.list-item:first-child { border-top: none; padding-top: 0; }
+.list-item:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+.ad-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-highlight);
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--text);
+}
 .link-box {
   margin-top: 10px;
+  padding: 10px 12px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
   font-size: 13px;
   color: var(--gold);
   word-break: break-all;
 }
-.hidden { display: none; }
+.hidden {
+  display: none;
+}
 .qr-wrap {
   display: flex;
   justify-content: center;
-  margin: 12px 0;
+  margin: 16px 0 8px;
 }
 .qr-frame {
   background: #ffffff;
-  padding: 10px;
-  border-radius: 10px;
-  border: 2px solid var(--accent);
+  padding: 12px;
+  border-radius: 14px;
+  border: 2px solid var(--saffron);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
 }
 .qr-frame img {
   display: block;
-  width: 180px;
-  height: 180px;
+  width: 184px;
+  height: 184px;
+}
+.sub-heading {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--purple);
+  margin-top: 14px;
+  margin-bottom: 6px;
 }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <div>
-      <h1>Venue &amp; Business Admin</h1>
-      <div class="muted">Worldwide business profiles, items, featured people, ads &amp; QR codes</div>
+  <div class="header-card">
+    <div class="topbar">
+      <div>
+        <div class="eyebrow">Global Business Onboarding Console</div>
+        <h1>Venue &amp; Business Admin</h1>
+        <p class="muted">Create worldwide business pages, menus/services, featured people, ads, and QR codes</p>
+      </div>
+      <span class="badge" id="auth-status">Signed out</span>
     </div>
-    <span class="badge" id="auth-status">Signed out</span>
   </div>
 
   <div id="login-panel" class="box">
+    <span class="step-tag">Authentication</span>
     <h2>Admin Sign In</h2>
+    <p class="section-sub">Sign in with your administrator credentials to manage businesses and launch packages.</p>
     <form id="login-form">
       <label for="email">Email</label>
       <input id="email" type="email" required autocomplete="email" placeholder="admin@example.com" />
@@ -158,7 +278,9 @@ button.danger {
       <label for="password">Password</label>
       <input id="password" type="password" required autocomplete="current-password" placeholder="Enter password" />
 
-      <button type="submit">Sign In</button>
+      <div class="btn-row">
+        <button type="submit">Sign In</button>
+      </div>
     </form>
     <div id="login-msg" class="msg"></div>
   </div>
@@ -166,18 +288,22 @@ button.danger {
   <div id="app-panel" class="hidden">
     <div class="box">
       <div class="topbar">
-        <h2>1. Business &amp; Venue Profile</h2>
+        <div>
+          <span class="step-tag">Step 01</span>
+          <h2>Business &amp; Venue Profile</h2>
+        </div>
         <button type="button" class="secondary" id="logout-btn">Sign Out</button>
       </div>
+      <p class="section-sub">Works for any city, country, business size, category, and currency.</p>
 
       <label for="venue-slug">Business Slug (URL id, lowercase, no spaces)</label>
-      <input id="venue-slug" type="text" placeholder="e.g. global-roasters or your-business" required />
+      <input id="venue-slug" type="text" placeholder="e.g. global-roasters or downtown-studio" required />
 
       <label for="venue-name">Business / Property Name</label>
       <input id="venue-name" type="text" placeholder="e.g. Global Roasters" />
 
       <label for="biz-location">City / Country / Location</label>
-      <input id="biz-location" type="text" placeholder="e.g. Pattaya, Tokyo, Mumbai, London" />
+      <input id="biz-location" type="text" placeholder="e.g. Bangkok, Tokyo, Mumbai, London, New York" />
 
       <label for="biz-type">Business Type</label>
       <select id="biz-type">
@@ -192,24 +318,26 @@ button.danger {
       </select>
 
       <label for="biz-custom-type">Custom Business Type (optional)</label>
-      <input id="biz-custom-type" type="text" placeholder="Type any business type if needed" />
+      <input id="biz-custom-type" type="text" placeholder="Enter any custom business category" />
 
       <label for="biz-currency">Currency (optional)</label>
-      <input id="biz-currency" type="text" placeholder="e.g. THB, USD, EUR, GBP, INR" />
+      <input id="biz-currency" type="text" placeholder="e.g. THB, USD, EUR, GBP, INR, JPY" />
 
       <label for="venue-desc">Short Description / Ad Pitch</label>
-      <textarea id="venue-desc" rows="2" placeholder="What you offer and your main advertisement hook"></textarea>
+      <textarea id="venue-desc" rows="2" placeholder="What the business offers and the main promotional message"></textarea>
 
-      <div>
+      <div class="btn-row">
         <button type="button" id="save-venue-btn">Save Business</button>
-        <button type="button" class="secondary" id="load-items-btn">Load Items</button>
+        <button type="button" class="secondary" id="load-items-btn">Load Business Data</button>
       </div>
       <div id="venue-msg" class="msg"></div>
-      <div id="qr-url" class="link-box"></div>
+      <div id="qr-url" class="link-box hidden"></div>
     </div>
 
     <div class="box">
-      <h2>2. Add Item, Product or Service</h2>
+      <span class="step-tag">Step 02</span>
+      <h2>Add Item, Product or Service</h2>
+      <p class="section-sub">Saved to Firestore under the active business slug for display on the public page.</p>
       <form id="item-form">
         <label for="item-name">Item / Service / Room Title</label>
         <input id="item-name" type="text" required placeholder="e.g. Cold Brew, Thai Massage, Deluxe Room" />
@@ -221,15 +349,19 @@ button.danger {
         <input id="item-category" type="text" placeholder="e.g. Drinks, Services, Rooms" />
 
         <label for="item-desc">Details / Ad Highlight</label>
-        <textarea id="item-desc" rows="2" placeholder="Optional details for website and ad"></textarea>
+        <textarea id="item-desc" rows="2" placeholder="Optional details for the website and advertisement"></textarea>
 
-        <button type="submit">Add Item / Service</button>
+        <div class="btn-row">
+          <button type="submit" class="accent-green">Add Item / Service</button>
+        </div>
       </form>
       <div id="item-msg" class="msg"></div>
     </div>
 
     <div class="box">
-      <h2>3. Add Featured Person (Website &amp; Ad)</h2>
+      <span class="step-tag">Step 03</span>
+      <h2>Add Featured Person (Website &amp; Ad)</h2>
+      <p class="section-sub">Highlight a chef, host, stylist, specialist, or founder in the business showcase.</p>
       <form id="person-form">
         <label for="person-name">Person Name</label>
         <input id="person-name" type="text" required placeholder="e.g. Chef Arun, Host Maya, Lead Stylist" />
@@ -238,36 +370,52 @@ button.danger {
         <input id="person-role" type="text" placeholder="e.g. Head Chef, Concierge, Therapist" />
 
         <label for="person-ad">Ad Highlight for This Person</label>
-        <input id="person-ad" type="text" placeholder="e.g. Available for bookings &amp; custom orders" />
+        <input id="person-ad" type="text" placeholder="e.g. Available for bookings and custom orders" />
 
-        <button type="submit">Save Featured Person</button>
+        <div class="btn-row">
+          <button type="submit" class="secondary">Save Featured Person</button>
+        </div>
       </form>
       <div id="person-msg" class="msg"></div>
     </div>
 
     <div class="box">
       <div class="topbar">
-        <h2>4. 30-Minute Launch Package, Ad &amp; QR</h2>
+        <div>
+          <span class="step-tag">Step 04</span>
+          <h2>30-Minute Launch Package, Ad &amp; QR</h2>
+        </div>
         <span class="badge" id="launch-timer">30:00 Ready Window</span>
       </div>
-      <div class="muted" id="ad-preview-text">Enter business details to preview your advertisement, website link, and QR code.</div>
+      <p class="section-sub">Ready-to-share advertisement text, public website link, and QR code for menu and details.</p>
+
+      <div class="ad-card" id="ad-preview-text">Enter business details to preview your advertisement, website link, and QR code.</div>
+
       <div class="qr-wrap">
         <div class="qr-frame">
-          <img id="qr-img" src="" alt="Business QR Code" width="180" height="180" />
+          <img id="qr-img" src="" alt="Business QR Code" width="184" height="184" />
         </div>
       </div>
+
       <div class="link-box" id="pkg-link-text"></div>
-      <div>
-        <button type="button" id="start-30m-btn">Start 30-Min Timer</button>
-        <button type="button" class="secondary" id="copy-pkg-btn">Copy Ad + Link</button>
+
+      <div class="btn-row">
+        <button type="button" id="start-30m-btn" class="accent-green">Start 30-Min Timer</button>
+        <button type="button" id="copy-pkg-btn" class="accent-gold">Copy Ad + Link</button>
       </div>
       <div id="pkg-msg" class="msg"></div>
     </div>
 
     <div class="box">
-      <h2>5. Current Items &amp; Featured People</h2>
-      <div id="admin-items-list"><div class="muted">Enter a business slug and tap Load Items.</div></div>
-      <div id="admin-people-list" style="margin-top:12px;"></div>
+      <span class="step-tag">Step 05</span>
+      <h2>Current Items &amp; Featured People</h2>
+      <p class="section-sub">Review or remove saved offerings and featured team members for the selected slug.</p>
+
+      <div class="sub-heading">Items &amp; Services</div>
+      <div id="admin-items-list"><div class="muted">Enter a business slug and tap Load Business Data.</div></div>
+
+      <div class="sub-heading">Featured People</div>
+      <div id="admin-people-list"><div class="muted">No featured people loaded yet.</div></div>
     </div>
   </div>
 </div>
@@ -367,15 +515,23 @@ function buildAdSummary(slug) {
   const loc = locInput && locInput.value ? locInput.value.trim() : "";
   const bizType = getBusinessType();
   const curr = currencyInput && currencyInput.value ? currencyInput.value.trim() : "";
-  const desc = (descInput && descInput.value ? descInput.value.trim() : "") || "Scan for menu, services, featured team & full details";
-  const metaParts = [bizType, loc, curr].filter(Boolean).join(" • ");
-  return `${bizName}${metaParts ? ` (${metaParts})` : ""} — ${desc} | Ready in 30 mins.`;
+  const desc = (descInput && descInput.value ? descInput.value.trim() : "") || "Scan for menu, services, featured team and full details";
+  const metaParts = [bizType, loc, curr].filter(Boolean).join(" | ");
+  return `${bizName}${metaParts ? ` (${metaParts})` : ""} - ${desc} | Ready in 30 mins.`;
 }
 
 function updateShareLink(rawSlug) {
   const slug = sanitizeSlug(rawSlug);
   const url = getVenueUrl(slug);
-  if (qrUrlEl) qrUrlEl.textContent = slug ? `Website Link: ${url}` : "";
+  if (qrUrlEl) {
+    if (slug) {
+      qrUrlEl.textContent = `Website Link: ${url}`;
+      qrUrlEl.classList.remove("hidden");
+    } else {
+      qrUrlEl.textContent = "";
+      qrUrlEl.classList.add("hidden");
+    }
+  }
   if (pkgLinkEl) pkgLinkEl.textContent = url;
   if (adPreviewEl) adPreviewEl.textContent = buildAdSummary(slug);
   if (qrImgEl) {
@@ -520,7 +676,7 @@ if (itemForm) {
     if (!slug) {
       if (itemMsg) {
         itemMsg.className = "msg err";
-        itemMsg.textContent = "Enter a business slug in Step 1 first.";
+        itemMsg.textContent = "Enter a business slug in Step 01 first.";
       }
       return;
     }
@@ -562,7 +718,7 @@ if (personForm) {
     if (!slug) {
       if (personMsg) {
         personMsg.className = "msg err";
-        personMsg.textContent = "Enter a business slug in Step 1 first.";
+        personMsg.textContent = "Enter a business slug in Step 01 first.";
       }
       return;
     }
@@ -599,6 +755,7 @@ if (start30mBtn) {
     const slug = cleanSlug();
     const endTime = Date.now() + 30 * 60 * 1000;
     if (timerInterval) clearInterval(timerInterval);
+    if (launchTimerEl) launchTimerEl.classList.add("timer-active");
     function tick() {
       const rem = Math.max(0, endTime - Date.now());
       const sec = Math.floor(rem / 1000);
@@ -662,7 +819,7 @@ async function refreshItems(slug) {
       row.innerHTML = `
         <div>
           <strong>${escapeHtml(d.name || "Untitled")}</strong>
-          <div class="muted" style="margin-bottom:0;">${escapeHtml(d.category || "")}${d.category && d.price ? " · " : ""}${escapeHtml(d.price || "")}</div>
+          <div class="muted">${escapeHtml(d.category || "")}${d.category && d.price ? " | " : ""}${escapeHtml(d.price || "")}</div>
         </div>
         <button type="button" class="danger" data-id="${docSnap.id}">Delete</button>
       `;
@@ -679,10 +836,14 @@ async function refreshItems(slug) {
 
 async function refreshPeople(slug) {
   if (!adminPeopleList) return;
-  adminPeopleList.innerHTML = "";
+  adminPeopleList.innerHTML = `<div class="muted">Loading featured people...</div>`;
   try {
     const snap = await getDocs(collection(db, "venues", slug, "people"));
-    if (snap.empty) return;
+    if (snap.empty) {
+      adminPeopleList.innerHTML = `<div class="muted">No featured people yet for ${escapeHtml(slug)}.</div>`;
+      return;
+    }
+    adminPeopleList.innerHTML = "";
     snap.forEach((docSnap) => {
       const d = docSnap.data();
       const row = document.createElement("div");
@@ -690,7 +851,7 @@ async function refreshPeople(slug) {
       row.innerHTML = `
         <div>
           <strong>${escapeHtml(d.name || "Team Member")}</strong>
-          <div class="muted" style="margin-bottom:0;">${escapeHtml(d.role || "")}${d.role && d.adText ? " · " : ""}${escapeHtml(d.adText || "")}</div>
+          <div class="muted">${escapeHtml(d.role || "")}${d.role && d.adText ? " | " : ""}${escapeHtml(d.adText || "")}</div>
         </div>
         <button type="button" class="danger" data-id="${docSnap.id}">Delete</button>
       `;

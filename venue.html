@@ -1,155 +1,294 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Venue Menu & Property</title>
-  <style>
-    :root {
-      --bg: #0c0a09;
-      --card: #171412;
-      --border: #2c2520;
-      --text: #f5f5f4;
-      --muted: #a8a29e;
-      --accent: #f97316;
-      --gold: #eab308;
-      --green: #22c55e;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, sans-serif;
-      padding: 20px;
-      line-height: 1.5;
-    }
-    .wrap { max-width: 720px; margin: 0 auto; }
-    .header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 16px;
-      margin-bottom: 20px;
-    }
-    .slug {
-      color: var(--gold);
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-    h1 { font-size: 26px; margin-top: 4px; color: var(--accent); }
-    .sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
-    .grid { display: grid; gap: 12px; }
-    .item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-    .item-title { font-weight: 700; font-size: 16px; }
-    .item-cat {
-      display: inline-block;
-      font-size: 11px;
-      color: var(--green);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      border-radius: 999px;
-      padding: 2px 8px;
-      margin-top: 6px;
-    }
-    .item-desc { color: var(--muted); font-size: 14px; margin-top: 6px; }
-    .price { font-weight: 700; color: var(--gold); white-space: nowrap; font-size: 16px; }
-    .status { color: var(--muted); padding: 24px 0; text-align: center; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Business Showcase</title>
+<style>
+:root {
+  --bg: #09090d;
+  --surface: #121218;
+  --surface-elevated: #181822;
+  --border: #272736;
+  --border-highlight: #3b3552;
+  --text: #f7f7fb;
+  --muted: #a1a1b5;
+  --saffron: #ff7a1a;
+  --gold: #facc15;
+  --purple: #a855f7;
+  --neon-green: #39ff14;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: radial-gradient(circle at top right, rgba(168, 85, 247, 0.14), transparent 45%),
+              radial-gradient(circle at top left, rgba(255, 122, 26, 0.14), transparent 40%),
+              var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  padding: 20px 16px 48px;
+  line-height: 1.55;
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--saffron);
+  margin-bottom: 6px;
+}
+h1 {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-highlight);
+  background: var(--surface-elevated);
+  color: var(--gold);
+}
+.pill.green {
+  color: var(--neon-green);
+  border-color: rgba(57, 255, 20, 0.45);
+  background: rgba(57, 255, 20, 0.08);
+}
+.pill.purple {
+  color: var(--purple);
+  border-color: rgba(168, 85, 247, 0.45);
+  background: rgba(168, 85, 247, 0.08);
+}
+.desc {
+  color: var(--muted);
+  font-size: 14px;
+}
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.grid {
+  display: grid;
+  gap: 12px;
+}
+.card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+.card-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--neon-green);
+}
+.card-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--purple);
+  margin-top: 4px;
+}
+.card-desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.ad-banner {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-highlight);
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 14px;
+  color: var(--text);
+}
+.empty {
+  color: var(--muted);
+  font-size: 14px;
+}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="header">
-      <div class="slug" id="venue-slug">VENUE</div>
-      <h1 id="venue-title">Loading Menu...</h1>
-      <div class="sub" id="venue-info">Add <code>?venue=your-venue-slug</code> to the URL</div>
-    </div>
-    <div id="items-list" class="grid">
-      <div class="status">Loading items...</div>
+<div class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Official Business Page</div>
+    <h1 id="biz-title">Loading Business</h1>
+    <div class="meta-row" id="biz-meta"></div>
+    <p class="desc" id="biz-desc">Loading details...</p>
+  </div>
+
+  <div class="section" id="ad-section" style="display:none;">
+    <h2>Featured Highlight</h2>
+    <div class="ad-banner" id="biz-ad"></div>
+  </div>
+
+  <div class="section">
+    <h2>Menu, Services &amp; Offerings</h2>
+    <div class="grid" id="items-grid">
+      <div class="empty">Loading offerings...</div>
     </div>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      collection,
-      getDocs
-    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-    import { firebaseConfig } from "./firebase-config.js";
+  <div class="section" id="people-section" style="display:none;">
+    <h2>Featured People</h2>
+    <div class="grid" id="people-grid"></div>
+  </div>
+</div>
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+<script type="module">
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { getFirestore, doc, getDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import { firebaseConfig } from "./firebase-config.js";
 
-    const params = new URLSearchParams(window.location.search);
-    const slug = (params.get("venue") || "demo-venue").trim().toLowerCase();
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
-    const slugEl = document.getElementById("venue-slug");
-    const titleEl = document.getElementById("venue-title");
-    const infoEl = document.getElementById("venue-info");
-    const listEl = document.getElementById("items-list");
+const params = new URLSearchParams(window.location.search);
+const slug = (params.get("venue") || "").trim().toLowerCase();
 
-    slugEl.textContent = slug;
+const titleEl = document.getElementById("biz-title");
+const metaEl = document.getElementById("biz-meta");
+const descEl = document.getElementById("biz-desc");
+const adSectionEl = document.getElementById("ad-section");
+const adEl = document.getElementById("biz-ad");
+const itemsGridEl = document.getElementById("items-grid");
+const peopleSectionEl = document.getElementById("people-section");
+const peopleGridEl = document.getElementById("people-grid");
 
-    async function loadVenue() {
-      try {
-        const venueRef = doc(db, "venues", slug);
-        const venueSnap = await getDoc(venueRef);
-        if (venueSnap.exists()) {
-          const v = venueSnap.data();
-          titleEl.textContent = v.name || slug;
-          infoEl.textContent = v.description || "Digital Menu & Property Guide";
-        } else {
-          titleEl.textContent = slug;
-          infoEl.textContent = "Digital Menu & Property Guide";
-        }
+function escapeHtml(str) {
+  return String(str || "").replace(/[&<>"']/g, (m) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[m]));
+}
 
-        const itemsSnap = await getDocs(collection(db, "venues", slug, "items"));
-        if (itemsSnap.empty) {
-          listEl.innerHTML = `<div class="status">No items listed yet for <strong>${slug}</strong>.</div>`;
-          return;
-        }
+async function loadPage() {
+  if (!slug) {
+    titleEl.textContent = "Business Not Specified";
+    descEl.textContent = "Add a business slug in the URL, such as ?venue=global-roasters.";
+    itemsGridEl.innerHTML = `<div class="empty">No business slug found.</div>`;
+    return;
+  }
 
-        listEl.innerHTML = "";
-        itemsSnap.forEach((docSnap) => {
-          const item = docSnap.data();
-          const card = document.createElement("div");
-          card.className = "item";
-          card.innerHTML = `
-            <div>
-              <div class="item-title">${escapeHtml(item.name || "Untitled")}</div>
-              ${item.description ? `<div class="item-desc">${escapeHtml(item.description)}</div>` : ""}
-              ${item.category ? `<span class="item-cat">${escapeHtml(item.category)}</span>` : ""}
-            </div>
-            <div class="price">${item.price !== undefined && item.price !== "" ? escapeHtml(String(item.price)) : ""}</div>
-          `;
-          listEl.appendChild(card);
-        });
-      } catch (err) {
-        titleEl.textContent = "Unable to load venue";
-        listEl.innerHTML = `<div class="status">${escapeHtml(err.message)}</div>`;
+  try {
+    const venueSnap = await getDoc(doc(db, "venues", slug));
+    if (venueSnap.exists()) {
+      const v = venueSnap.data();
+      titleEl.textContent = v.name || slug;
+      document.title = `${v.name || slug} - Business Page`;
+      descEl.textContent = v.description || "Welcome to our official business page.";
+
+      const pills = [];
+      if (v.businessType) pills.push(`<span class="pill purple">${escapeHtml(v.businessType)}</span>`);
+      if (v.location) pills.push(`<span class="pill">${escapeHtml(v.location)}</span>`);
+      if (v.currency) pills.push(`<span class="pill green">${escapeHtml(v.currency)}</span>`);
+      metaEl.innerHTML = pills.join("");
+
+      if (v.adSummary) {
+        adEl.textContent = v.adSummary;
+        adSectionEl.style.display = "block";
       }
+    } else {
+      titleEl.textContent = slug;
+      descEl.textContent = "Business profile is being set up.";
     }
+  } catch (err) {
+    descEl.textContent = `Could not load business details: ${err.message}`;
+  }
 
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      }[m]));
+  try {
+    const itemsSnap = await getDocs(collection(db, "venues", slug, "items"));
+    if (itemsSnap.empty) {
+      itemsGridEl.innerHTML = `<div class="empty">No items or services listed yet.</div>`;
+    } else {
+      itemsGridEl.innerHTML = "";
+      itemsSnap.forEach((docSnap) => {
+        const d = docSnap.data();
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="card-title">${escapeHtml(d.name || "Offering")}</div>
+            ${d.price ? `<div class="card-price">${escapeHtml(d.price)}</div>` : ""}
+          </div>
+          ${d.category ? `<div class="card-sub">${escapeHtml(d.category)}</div>` : ""}
+          ${d.description ? `<div class="card-desc">${escapeHtml(d.description)}</div>` : ""}
+        `;
+        itemsGridEl.appendChild(card);
+      });
     }
+  } catch (err) {
+    itemsGridEl.innerHTML = `<div class="empty">Unable to load items: ${escapeHtml(err.message)}</div>`;
+  }
 
-    loadVenue();
-  </script>
+  try {
+    const peopleSnap = await getDocs(collection(db, "venues", slug, "people"));
+    if (!peopleSnap.empty) {
+      peopleGridEl.innerHTML = "";
+      peopleSnap.forEach((docSnap) => {
+        const p = docSnap.data();
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="card-title">${escapeHtml(p.name || "Featured Person")}</div>
+            ${p.role ? `<div class="card-price">${escapeHtml(p.role)}</div>` : ""}
+          </div>
+          ${p.adText ? `<div class="card-desc">${escapeHtml(p.adText)}</div>` : ""}
+        `;
+        peopleGridEl.appendChild(card);
+      });
+      peopleSectionEl.style.display = "block";
+    }
+  } catch (_) {}
+}
+
+loadPage();
+</script>
 </body>
 </html>
