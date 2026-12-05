@@ -210,8 +210,28 @@ function escapeHtml(str) {
 async function loadPage() {
   if (!slug) {
     titleEl.textContent = "Business Not Specified";
-    descEl.textContent = "Add a business slug in the URL, such as ?venue=global-roasters.";
-    itemsGridEl.innerHTML = `<div class="empty">No business slug found.</div>`;
+    descEl.textContent = "Enter a business slug below to open a page, or return to the main page.";
+    itemsGridEl.innerHTML = `
+      <form id="inline-slug-form" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <input id="inline-slug-input" type="text" placeholder="Enter slug (e.g. global-roasters)" required style="flex:1 1 200px;background:#181822;color:#f7f7fb;border:1px solid #272736;border-radius:10px;padding:10px 12px;font-size:14px;" />
+        <button type="submit" style="background:#ff7a1a;color:#09090d;font-weight:700;border:none;border-radius:10px;padding:10px 16px;font-size:14px;cursor:pointer;">Open Business</button>
+      </form>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:13px;">
+        <a href="./index.html" style="color:#facc15;text-decoration:none;font-weight:700;">Main Page</a>
+        <a href="./admin.html" style="color:#39ff14;text-decoration:none;font-weight:700;">Admin Console</a>
+      </div>
+    `;
+    const formEl = document.getElementById("inline-slug-form");
+    const inputEl = document.getElementById("inline-slug-input");
+    if (formEl && inputEl) {
+      formEl.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const clean = inputEl.value.trim().toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
+        if (clean) {
+          window.location.href = `./venue.html?venue=${encodeURIComponent(clean)}`;
+        }
+      });
+    }
     return;
   }
 
