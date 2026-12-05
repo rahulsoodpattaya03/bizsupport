@@ -703,6 +703,212 @@ slugField.addEventListener("change", refreshShowcase);
 
 refreshShowcase();
 </script>
+  <div id="globalBizQrPanel" style="background:#141418;border:1px solid #2e2a3b;border-radius:14px;padding:16px;margin-top:16px;color:#f5f5f7;font-family:system-ui,-apple-system,sans-serif;">
+  <div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#ff8c1a;font-weight:700;">Worldwide Business &amp; QR Builder</div>
+  <div id="globalBizTitle" style="font-size:17px;font-weight:700;color:#ffd166;margin:4px 0 12px;">my-business</div>
+
+  <div style="display:grid;gap:10px;margin-bottom:14px;">
+    <input id="globalBizSlug" type="text" placeholder="Business slug (e.g. downtown-roasters or global-stay)" style="width:100%;padding:9px 10px;border-radius:8px;background:#0c0c10;color:#f5f5f7;border:1px solid #262632;box-sizing:border-box;" />
+    <input id="globalBizName" type="text" placeholder="Business name (any city or country)" style="width:100%;padding:9px 10px;border-radius:8px;background:#0c0c10;color:#f5f5f7;border:1px solid #262632;box-sizing:border-box;" />
+    <input id="globalBizLocation" type="text" placeholder="Location (e.g. Tokyo, London, Mumbai, New York)" style="width:100%;padding:9px 10px;border-radius:8px;background:#0c0c10;color:#f5f5f7;border:1px solid #262632;box-sizing:border-box;" />
+
+    <div style="display:grid;gap:8px;">
+      <select id="globalBizType" style="width:100%;padding:9px 10px;border-radius:8px;background:#0c0c10;color:#f5f5f7;border:1px solid #2e2a3b;">
+        <option value="Cafe & Restaurant">Cafe &amp; Restaurant</option>
+        <option value="Hotel & Property">Hotel &amp; Property</option>
+        <option value="Retail & Store">Retail &amp; Store</option>
+        <option value="Salon & Wellness">Salon &amp; Wellness</option>
+        <option value="Agency & Services">Agency &amp; Services</option>
+        <option value="Events & Nightlife">Events &amp; Nightlife</option>
+        <option value="Other">Other</option>
+      </select>
+      <input id="globalCustomType" type="text" placeholder="Or type any business type (optional)" style="width:100%;padding:9px 10px;border-radius:8px;background:#0c0c10;color:#f5f5f7;border:1px solid #262632;box-sizing:border-box;" />
+      <input id="globalCurrency" type="text" placeholder="Currency (e.g. USD, EUR, GBP, INR, THB)" style="width:100%;padding:9px 10px;border-radius:8px;background:#0c0c10;color:#f5f5f7;border:1px solid #262632;box-sizing:border-box;" />
+    </div>
+
+    <div style="border-top:1px solid #262632;padding-top:10px;">
+      <div style="font-size:12px;font-weight:700;color:#ffd166;margin-bottom:8px;">What You Sell, Service or Person (Website &amp; Ad)</div>
+      <div style="display:grid;gap:8px;">
+        <input id="globalOfferName" type="text" placeholder="Product, service, or person name" style="width:100%;padding:9px 10px;border-radius:8px;background:#0c0c10;color:#f5f5f7;border:1px solid #262632;box-sizing:border-box;" />
+        <input id="globalOfferRoleOrPrice" type="text" placeholder="Price or person role (e.g. 25 USD or Lead Stylist)" style="width:100%;padding:9px 10px;border-radius:8px;background:#0c0c10;color:#f5f5f7;border:1px solid #262632;box-sizing:border-box;" />
+        <input id="globalAdCopy" type="text" placeholder="Advertisement line for website & QR card (optional)" style="width:100%;padding:9px 10px;border-radius:8px;background:#0c0c10;color:#f5f5f7;border:1px solid #262632;box-sizing:border-box;" />
+
+        <div style="display:grid;gap:8px;">
+          <button type="button" id="globalSaveItemBtn" style="width:100%;padding:10px;border-radius:8px;border:1px solid #39ff14;background:#102212;color:#39ff14;font-weight:700;cursor:pointer;">
+            Save Business &amp; Item/Service
+          </button>
+          <button type="button" id="globalSavePersonBtn" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ff8c1a;background:#241508;color:#ff8c1a;font-weight:700;cursor:pointer;">
+            Save Featured Person for Ad &amp; Site
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="globalAdSummary" style="background:#0c0c10;border:1px solid #2e2a3b;border-radius:10px;padding:10px;font-size:12px;color:#d8b4fe;margin-bottom:12px;"></div>
+
+  <div style="display:flex;justify-content:center;margin-bottom:12px;">
+    <div style="background:#ffffff;padding:10px;border-radius:10px;border:2px solid #ff8c1a;">
+      <img id="globalQrImg" src="" alt="Global Business QR Code" width="180" height="180" style="display:block;width:180px;height:180px;" />
+    </div>
+  </div>
+
+  <div id="globalQrUrl" style="background:#0c0c10;border:1px solid #262632;border-radius:8px;padding:8px 10px;font-size:12px;color:#39ff14;word-break:break-all;margin-bottom:10px;"></div>
+
+  <button type="button" id="globalCopyBtn" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ffd166;background:#1f1b12;color:#ffd166;font-weight:600;cursor:pointer;">
+    Copy Link
+  </button>
+
+  <div id="globalStatusMsg" style="font-size:12px;color:#39ff14;margin-top:8px;min-height:16px;"></div>
+</div>
+
+<script type="module">
+  import { firebaseConfig } from "./firebase-config.js";
+  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+  import { getFirestore, doc, setDoc, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  const BASE_VENUE_URL = "https://bizsupport-xi.vercel.app/venue.html?venue=";
+  const slugEl = document.getElementById("globalBizSlug");
+  const nameEl = document.getElementById("globalBizName");
+  const locEl = document.getElementById("globalBizLocation");
+  const typeEl = document.getElementById("globalBizType");
+  const customTypeEl = document.getElementById("globalCustomType");
+  const currencyEl = document.getElementById("globalCurrency");
+  const offerNameEl = document.getElementById("globalOfferName");
+  const offerRolePriceEl = document.getElementById("globalOfferRoleOrPrice");
+  const adCopyEl = document.getElementById("globalAdCopy");
+  const saveItemBtn = document.getElementById("globalSaveItemBtn");
+  const savePersonBtn = document.getElementById("globalSavePersonBtn");
+  const copyBtn = document.getElementById("globalCopyBtn");
+
+  const titleOut = document.getElementById("globalBizTitle");
+  const summaryOut = document.getElementById("globalAdSummary");
+  const qrImgOut = document.getElementById("globalQrImg");
+  const urlOut = document.getElementById("globalQrUrl");
+  const statusOut = document.getElementById("globalStatusMsg");
+
+  function cleanSlug(raw) {
+    return (raw || "my-business")
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9-]/g, "-")
+      .replace(/-+/g, "-")
+      .replace(/^-|-$/g, "") || "my-business";
+  }
+
+  function getBizMeta() {
+    const slug = cleanSlug(slugEl.value);
+    const name = (nameEl.value || "").trim() || slug;
+    const location = (locEl.value || "").trim() || "Worldwide";
+    const bizType = (customTypeEl.value || "").trim() || typeEl.value || "Business";
+    const currency = (currencyEl.value || "").trim();
+    const adText = (adCopyEl.value || "").trim() || "Scan for details, offers & direct info";
+    return { slug, name, location, bizType, currency, adText };
+  }
+
+  function updateGlobalView() {
+    const meta = getBizMeta();
+    const url = BASE_VENUE_URL + encodeURIComponent(meta.slug);
+
+    titleOut.textContent = `${meta.name} (${meta.location})`;
+    summaryOut.textContent = `${meta.bizType} • ${meta.location}${meta.currency ? ` • ${meta.currency}` : ""} — ${meta.adText}`;
+    urlOut.textContent = url;
+    qrImgOut.src = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=12&data=" + encodeURIComponent(url);
+  }
+
+  async function saveVenueBase(meta) {
+    await setDoc(doc(db, "venues", meta.slug), {
+      slug: meta.slug,
+      name: meta.name,
+      location: meta.location,
+      businessType: meta.bizType,
+      currency: meta.currency,
+      description: `${meta.bizType} • ${meta.location} — ${meta.adText}`,
+      updatedAt: Date.now()
+    }, { merge: true });
+  }
+
+  [slugEl, nameEl, locEl, typeEl, customTypeEl, currencyEl, adCopyEl].forEach((el) => {
+    el.addEventListener("input", updateGlobalView);
+    el.addEventListener("change", updateGlobalView);
+  });
+
+  saveItemBtn.addEventListener("click", async () => {
+    const meta = getBizMeta();
+    slugEl.value = meta.slug;
+    const itemName = (offerNameEl.value || "").trim();
+    const rawPrice = (offerRolePriceEl.value || "").trim();
+    const price = rawPrice && meta.currency && !rawPrice.toUpperCase().includes(meta.currency.toUpperCase())
+      ? `${rawPrice} ${meta.currency}`
+      : rawPrice;
+
+    try {
+      await saveVenueBase(meta);
+      if (itemName || price) {
+        await addDoc(collection(db, "venues", meta.slug, "items"), {
+          name: itemName || "Featured Offer",
+          price,
+          category: meta.bizType,
+          adText: meta.adText,
+          description: meta.adText,
+          showInAd: true,
+          createdAt: Date.now()
+        });
+      }
+      offerNameEl.value = "";
+      offerRolePriceEl.value = "";
+      updateGlobalView();
+      statusOut.textContent = `Saved for ${meta.location} and QR is ready.`;
+    } catch (err) {
+      statusOut.textContent = `QR ready. Save error: ${err.message}`;
+    }
+  });
+
+  savePersonBtn.addEventListener("click", async () => {
+    const meta = getBizMeta();
+    slugEl.value = meta.slug;
+    const personName = (offerNameEl.value || "").trim();
+    const role = (offerRolePriceEl.value || "").trim();
+
+    if (!personName && !role) {
+      statusOut.textContent = "Enter a person's name or role first.";
+      return;
+    }
+
+    try {
+      await saveVenueBase(meta);
+      await addDoc(collection(db, "venues", meta.slug, "people"), {
+        name: personName || "Featured Team Member",
+        role,
+        location: meta.location,
+        adText: meta.adText,
+        showInAd: true,
+        createdAt: Date.now()
+      });
+      offerNameEl.value = "";
+      offerRolePriceEl.value = "";
+      updateGlobalView();
+      statusOut.textContent = `Featured person saved for ${meta.name}.`;
+    } catch (err) {
+      statusOut.textContent = `QR ready. Save error: ${err.message}`;
+    }
+  });
+
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(urlOut.textContent);
+      statusOut.textContent = "Link copied.";
+    } catch (_) {
+      statusOut.textContent = "Long-press the link above to copy.";
+    }
+    setTimeout(() => { statusOut.textContent = ""; }, 2000);
+  });
+
+  updateGlobalView();
+</script>
 </body>
 </html> 
 
