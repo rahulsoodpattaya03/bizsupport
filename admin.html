@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,237 +6,315 @@
 <title>Admin - Venue & Menu Manager</title>
 <style>
 :root {
---bg: #0c0a09;
---card: #171412;
---border: #2c2520;
---text: #f5f5f4;
---muted: #a8a29e;
---accent: #f97316;
---gold: #eab308;
---purple: #a855f7;
---green: #22c55e;
---danger: #ef4444;
+  --bg: #0c0a09;
+  --card: #171412;
+  --border: #2c2520;
+  --text: #f5f5f4;
+  --muted: #a8a29e;
+  --accent: #f97316;
+  --gold: #eab308;
+  --purple: #a855f7;
+  --green: #22c55e;
+  --danger: #ef4444;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-background: var(--bg);
-color: var(--text);
-font-family: system-ui, -apple-system, sans-serif;
-padding: 20px;
-line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+  padding: 20px;
+  line-height: 1.5;
 }
 .wrap { max-width: 680px; margin: 0 auto; }
 h1 { font-size: 24px; color: var(--accent); margin-bottom: 6px; }
 h2 { font-size: 18px; color: var(--gold); margin-bottom: 12px; }
 .muted { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
 .box {
-background: var(--card);
-border: 1px solid var(--border);
-border-radius: 12px;
-padding: 18px;
-margin-bottom: 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 18px;
 }
 label {
-display: block;
-font-size: 13px;
-color: var(--muted);
-margin-bottom: 5px;
-margin-top: 12px;
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 5px;
+  margin-top: 12px;
 }
 label:first-child { margin-top: 0; }
-input, textarea {
-width: 100%;
-background: #0c0a09;
-color: var(--text);
-border: 1px solid var(--border);
-border-radius: 8px;
-padding: 11px 12px;
-font-size: 15px;
-font-family: inherit;
+input, textarea, select {
+  width: 100%;
+  background: #0c0a09;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 12px;
+  font-size: 15px;
+  font-family: inherit;
 }
-input:focus, textarea:focus {
-outline: none;
-border-color: var(--accent);
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
 }
 button {
-margin-top: 14px;
-background: var(--accent);
-color: #0c0a09;
-font-weight: 700;
-border: none;
-border-radius: 8px;
-padding: 11px 16px;
-font-size: 15px;
-cursor: pointer;
+  margin-top: 14px;
+  background: var(--accent);
+  color: #0c0a09;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 16px;
+  font-size: 15px;
+  cursor: pointer;
 }
 button.secondary {
-background: transparent;
-color: var(--text);
-border: 1px solid var(--border);
-margin-left: 8px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  margin-left: 8px;
 }
 button.danger {
-background: transparent;
-color: var(--danger);
-border: 1px solid rgba(239, 68, 68, 0.4);
-padding: 6px 10px;
-font-size: 13px;
-margin-top: 0;
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  padding: 6px 10px;
+  font-size: 13px;
+  margin-top: 0;
 }
 .msg {
-margin-top: 12px;
-font-size: 14px;
-color: var(--green);
-min-height: 20px;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--green);
+  min-height: 20px;
 }
 .err { color: var(--danger); }
 .topbar {
-display: flex;
-justify-content: space-between;
-align-items: center;
-flex-wrap: wrap;
-gap: 10px;
-margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
 }
 .badge {
-font-size: 12px;
-color: var(--purple);
-border: 1px solid rgba(168, 85, 247, 0.4);
-padding: 4px 10px;
-border-radius: 999px;
+  font-size: 12px;
+  color: var(--purple);
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  padding: 4px 10px;
+  border-radius: 999px;
 }
 .list-item {
-border-top: 1px solid var(--border);
-padding: 12px 0;
-display: flex;
-justify-content: space-between;
-align-items: center;
-gap: 12px;
+  border-top: 1px solid var(--border);
+  padding: 12px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
 }
 .list-item:first-child { border-top: none; padding-top: 0; }
 .link-box {
-margin-top: 10px;
-font-size: 13px;
-color: var(--gold);
-word-break: break-all;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--gold);
+  word-break: break-all;
 }
 .hidden { display: none; }
+.qr-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 12px 0;
+}
+.qr-frame {
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid var(--accent);
+}
+.qr-frame img {
+  display: block;
+  width: 180px;
+  height: 180px;
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="topbar">
-<div>
-<h1>Venue & Menu Admin</h1>
-<div class="muted">Manage Pattaya venues and menu/property items</div>
+  <div class="topbar">
+    <div>
+      <h1>Venue &amp; Business Admin</h1>
+      <div class="muted">Worldwide business profiles, items, featured people, ads &amp; QR codes</div>
+    </div>
+    <span class="badge" id="auth-status">Signed out</span>
+  </div>
+
+  <div id="login-panel" class="box">
+    <h2>Admin Sign In</h2>
+    <form id="login-form">
+      <label for="email">Email</label>
+      <input id="email" type="email" required autocomplete="email" placeholder="admin@example.com" />
+
+      <label for="password">Password</label>
+      <input id="password" type="password" required autocomplete="current-password" placeholder="Enter password" />
+
+      <button type="submit">Sign In</button>
+    </form>
+    <div id="login-msg" class="msg"></div>
+  </div>
+
+  <div id="app-panel" class="hidden">
+    <div class="box">
+      <div class="topbar">
+        <h2>1. Business &amp; Venue Profile</h2>
+        <button type="button" class="secondary" id="logout-btn">Sign Out</button>
+      </div>
+
+      <label for="venue-slug">Business Slug (URL id, lowercase, no spaces)</label>
+      <input id="venue-slug" type="text" placeholder="e.g. global-roasters or your-business" required />
+
+      <label for="venue-name">Business / Property Name</label>
+      <input id="venue-name" type="text" placeholder="e.g. Global Roasters" />
+
+      <label for="biz-location">City / Country / Location</label>
+      <input id="biz-location" type="text" placeholder="e.g. Pattaya, Tokyo, Mumbai, London" />
+
+      <label for="biz-type">Business Type</label>
+      <select id="biz-type">
+        <option value="Cafe & Restaurant">Cafe &amp; Restaurant</option>
+        <option value="Street Food & Stall">Street Food &amp; Stall</option>
+        <option value="Hotel & Property">Hotel &amp; Property</option>
+        <option value="Retail & Store">Retail &amp; Store</option>
+        <option value="Salon & Wellness">Salon &amp; Wellness</option>
+        <option value="Services & Agency">Services &amp; Agency</option>
+        <option value="Nightlife & Events">Nightlife &amp; Events</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="biz-custom-type">Custom Business Type (optional)</label>
+      <input id="biz-custom-type" type="text" placeholder="Type any business type if needed" />
+
+      <label for="biz-currency">Currency (optional)</label>
+      <input id="biz-currency" type="text" placeholder="e.g. THB, USD, EUR, GBP, INR" />
+
+      <label for="venue-desc">Short Description / Ad Pitch</label>
+      <textarea id="venue-desc" rows="2" placeholder="What you offer and your main advertisement hook"></textarea>
+
+      <div>
+        <button type="button" id="save-venue-btn">Save Business</button>
+        <button type="button" class="secondary" id="load-items-btn">Load Items</button>
+      </div>
+      <div id="venue-msg" class="msg"></div>
+      <div id="qr-url" class="link-box"></div>
+    </div>
+
+    <div class="box">
+      <h2>2. Add Item, Product or Service</h2>
+      <form id="item-form">
+        <label for="item-name">Item / Service / Room Title</label>
+        <input id="item-name" type="text" required placeholder="e.g. Cold Brew, Thai Massage, Deluxe Room" />
+
+        <label for="item-price">Price</label>
+        <input id="item-price" type="text" placeholder="e.g. 120 THB or 25 USD" />
+
+        <label for="item-category">Category</label>
+        <input id="item-category" type="text" placeholder="e.g. Drinks, Services, Rooms" />
+
+        <label for="item-desc">Details / Ad Highlight</label>
+        <textarea id="item-desc" rows="2" placeholder="Optional details for website and ad"></textarea>
+
+        <button type="submit">Add Item / Service</button>
+      </form>
+      <div id="item-msg" class="msg"></div>
+    </div>
+
+    <div class="box">
+      <h2>3. Add Featured Person (Website &amp; Ad)</h2>
+      <form id="person-form">
+        <label for="person-name">Person Name</label>
+        <input id="person-name" type="text" required placeholder="e.g. Chef Arun, Host Maya, Lead Stylist" />
+
+        <label for="person-role">Role / Specialty</label>
+        <input id="person-role" type="text" placeholder="e.g. Head Chef, Concierge, Therapist" />
+
+        <label for="person-ad">Ad Highlight for This Person</label>
+        <input id="person-ad" type="text" placeholder="e.g. Available for bookings &amp; custom orders" />
+
+        <button type="submit">Save Featured Person</button>
+      </form>
+      <div id="person-msg" class="msg"></div>
+    </div>
+
+    <div class="box">
+      <div class="topbar">
+        <h2>4. 30-Minute Launch Package, Ad &amp; QR</h2>
+        <span class="badge" id="launch-timer">30:00 Ready Window</span>
+      </div>
+      <div class="muted" id="ad-preview-text">Enter business details to preview your advertisement, website link, and QR code.</div>
+      <div class="qr-wrap">
+        <div class="qr-frame">
+          <img id="qr-img" src="" alt="Business QR Code" width="180" height="180" />
+        </div>
+      </div>
+      <div class="link-box" id="pkg-link-text"></div>
+      <div>
+        <button type="button" id="start-30m-btn">Start 30-Min Timer</button>
+        <button type="button" class="secondary" id="copy-pkg-btn">Copy Ad + Link</button>
+      </div>
+      <div id="pkg-msg" class="msg"></div>
+    </div>
+
+    <div class="box">
+      <h2>5. Current Items &amp; Featured People</h2>
+      <div id="admin-items-list"><div class="muted">Enter a business slug and tap Load Items.</div></div>
+      <div id="admin-people-list" style="margin-top:12px;"></div>
+    </div>
+  </div>
 </div>
-<span class="badge" id="auth-status">Signed out</span>
-</div> 
-
-<div id="login-panel" class="box">
-<h2>Admin Sign In</h2>
-<form id="login-form">
-<label for="email">Email</label>
-<input id="email" type="email" required autocomplete="email" placeholder="admin@example.com" /> 
-
-<label for="password">Password</label>
-<input id="password" type="password" required autocomplete="current-password" placeholder="Enter password" /> 
-
-<button type="submit">Sign In</button>
-</form>
-<div id="login-msg" class="msg"></div>
-</div> 
-
-<div id="app-panel" class="hidden">
-<div class="box">
-<div class="topbar">
-<h2>1. Venue Profile</h2>
-<button type="button" class="secondary" id="logout-btn">Sign Out</button>
-</div> 
-
-<label for="venue-slug">Venue Slug (URL id, lowercase, no spaces)</label>
-<input id="venue-slug" type="text" placeholder="e.g. tony-cafe-pattaya" required /> 
-
-<label for="venue-name">Venue / Property Name</label>
-<input id="venue-name" type="text" placeholder="e.g. Tony Cafe Pattaya" /> 
-
-<label for="venue-desc">Short Description</label>
-<textarea id="venue-desc" rows="2" placeholder="Beach road cafe, drinks, and rooms"></textarea> 
-
-<div>
-<button type="button" id="save-venue-btn">Save Venue</button>
-<button type="button" class="secondary" id="load-items-btn">Load Items</button>
-</div>
-<div id="venue-msg" class="msg"></div>
-<div id="qr-url" class="link-box"></div>
-</div> 
-
-<div class="box">
-<h2>2. Add Menu or Property Item</h2>
-<form id="item-form">
-<label for="item-name">Item / Room Title</label>
-<input id="item-name" type="text" required placeholder="e.g. Thai Iced Tea or Deluxe Suite" /> 
-
-<label for="item-price">Price</label>
-<input id="item-price" type="text" placeholder="e.g. 120 THB or 1,800 THB/night" /> 
-
-<label for="item-category">Category</label>
-<input id="item-category" type="text" placeholder="e.g. Drinks, Food, Rooms" /> 
-
-<label for="item-desc">Details</label>
-<textarea id="item-desc" rows="2" placeholder="Optional details"></textarea> 
-
-<button type="submit">Add Item</button>
-</form>
-<div id="item-msg" class="msg"></div>
-</div> 
-
-<div class="box">
-<h2>3. Current Items</h2>
-<div id="admin-items-list"><div class="muted">Enter a venue slug and tap Load Items.</div></div>
-</div>
-</div>
-</div> 
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {
-getAuth,
-signInWithEmailAndPassword,
-signOut,
-onAuthStateChanged
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import {
-getFirestore,
-doc,
-setDoc,
-getDoc,
-collection,
-addDoc,
-getDocs,
-deleteDoc,
-serverTimestamp
+  getFirestore,
+  doc,
+  setDoc,
+  getDoc,
+  collection,
+  addDoc,
+  getDocs,
+  deleteDoc,
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-import { firebaseConfig } from "./firebase-config.js"; 
+import { firebaseConfig } from "./firebase-config.js";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const db = getFirestore(app); 
+const db = getFirestore(app);
 
 const authStatus = document.getElementById("auth-status");
 const loginPanel = document.getElementById("login-panel");
 const appPanel = document.getElementById("app-panel");
 const loginForm = document.getElementById("login-form");
 const loginMsg = document.getElementById("login-msg");
-const logoutBtn = document.getElementById("logout-btn"); 
+const logoutBtn = document.getElementById("logout-btn");
 
 const slugInput = document.getElementById("venue-slug");
 const nameInput = document.getElementById("venue-name");
+const locInput = document.getElementById("biz-location");
+const typeSelect = document.getElementById("biz-type");
+const customTypeInput = document.getElementById("biz-custom-type");
+const currencyInput = document.getElementById("biz-currency");
 const descInput = document.getElementById("venue-desc");
 const saveVenueBtn = document.getElementById("save-venue-btn");
 const loadItemsBtn = document.getElementById("load-items-btn");
 const venueMsg = document.getElementById("venue-msg");
-const qrUrlEl = document.getElementById("qr-url"); 
+const qrUrlEl = document.getElementById("qr-url");
 
 const itemForm = document.getElementById("item-form");
 const itemNameInput = document.getElementById("item-name");
@@ -245,673 +322,312 @@ const itemPriceInput = document.getElementById("item-price");
 const itemCatInput = document.getElementById("item-category");
 const itemDescInput = document.getElementById("item-desc");
 const itemMsg = document.getElementById("item-msg");
-const adminItemsList = document.getElementById("admin-items-list"); 
+
+const personForm = document.getElementById("person-form");
+const personNameInput = document.getElementById("person-name");
+const personRoleInput = document.getElementById("person-role");
+const personAdInput = document.getElementById("person-ad");
+const personMsg = document.getElementById("person-msg");
+
+const launchTimerEl = document.getElementById("launch-timer");
+const adPreviewEl = document.getElementById("ad-preview-text");
+const qrImgEl = document.getElementById("qr-img");
+const pkgLinkEl = document.getElementById("pkg-link-text");
+const start30mBtn = document.getElementById("start-30m-btn");
+const copyPkgBtn = document.getElementById("copy-pkg-btn");
+const pkgMsg = document.getElementById("pkg-msg");
+
+const adminItemsList = document.getElementById("admin-items-list");
+const adminPeopleList = document.getElementById("admin-people-list");
+
+let timerInterval = null;
+
+function sanitizeSlug(raw) {
+  return (raw || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9-]/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function getVenueUrl(slug) {
+  const clean = slug || "your-business";
+  return `${window.location.origin}/venue.html?venue=${encodeURIComponent(clean)}`;
+}
+
+function getBusinessType() {
+  return (customTypeInput.value || "").trim() || typeSelect.value || "Business";
+}
+
+function buildAdSummary(slug) {
+  const bizName = (nameInput.value || "").trim() || slug || "Your Business";
+  const loc = (locInput.value || "").trim();
+  const bizType = getBusinessType();
+  const curr = (currencyInput.value || "").trim();
+  const desc = (descInput.value || "").trim() || "Scan for menu, services, featured team & full details";
+  const metaParts = [bizType, loc, curr].filter(Boolean).join(" • ");
+  return `${bizName}${metaParts ? ` (${metaParts})` : ""} — ${desc} | Ready in 30 mins.`;
+}
+
+function updateShareLink(rawSlug) {
+  const slug = sanitizeSlug(rawSlug);
+  const url = getVenueUrl(slug);
+  qrUrlEl.textContent = slug ? `Website Link: ${url}` : "";
+  pkgLinkEl.textContent = url;
+  adPreviewEl.textContent = buildAdSummary(slug);
+  qrImgEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=12&data=${encodeURIComponent(url)}`;
+}
 
 function cleanSlug() {
-const s = slugInput.value.trim().toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-").replace(/^-|-$`/g, "");
-slugInput.value = s;
-updateShareLink(s);
-return s;
-} 
+  const s = sanitizeSlug(slugInput.value);
+  slugInput.value = s;
+  updateShareLink(s);
+  return s;
+}
 
-function updateShareLink(slug) {
-if (!slug) {
-qrUrlEl.textContent = "";
-{base}`;
-} 
-
-slugInput.addEventListener("input", () => updateShareLink(slugInput.value.trim().toLowerCase())); 
+[slugInput, nameInput, locInput, typeSelect, customTypeInput, currencyInput, descInput].forEach((el) => {
+  el.addEventListener("input", () => updateShareLink(slugInput.value));
+  el.addEventListener("change", () => updateShareLink(slugInput.value));
+});
 
 onAuthStateChanged(auth, (user) => {
-if (user) {
-authStatus.textContent = user.email || "Signed in";
-loginPanel.classList.add("hidden");
-appPanel.classList.remove("hidden");
-} else {
-authStatus.textContent = "Signed out";
-loginPanel.classList.remove("hidden");
-appPanel.classList.add("hidden");
-}
-}); 
+  if (user) {
+    authStatus.textContent = user.email || "Signed in";
+    loginPanel.classList.add("hidden");
+    appPanel.classList.remove("hidden");
+    updateShareLink(slugInput.value);
+  } else {
+    authStatus.textContent = "Signed out";
+    loginPanel.classList.remove("hidden");
+    appPanel.classList.add("hidden");
+  }
+});
 
 loginForm.addEventListener("submit", async (e) => {
-e.preventDefault();
-loginMsg.className = "msg";
-loginMsg.textContent = "Signing in...";
-try {
-await signInWithEmailAndPassword(auth, document.getElementById("email").value.trim(), document.getElementById("password").value);
-loginMsg.textContent = "";
-} catch (err) {
-loginMsg.className = "msg err";
-loginMsg.textContent = err.message;
-}
-}); 
+  e.preventDefault();
+  loginMsg.className = "msg";
+  loginMsg.textContent = "Signing in...";
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      document.getElementById("email").value.trim(),
+      document.getElementById("password").value
+    );
+    loginMsg.textContent = "";
+  } catch (err) {
+    loginMsg.className = "msg err";
+    loginMsg.textContent = err.message;
+  }
+});
 
-logoutBtn.addEventListener("click", () => signOut(auth)); 
+logoutBtn.addEventListener("click", () => signOut(auth));
 
 saveVenueBtn.addEventListener("click", async () => {
-const slug = cleanSlug();
-venueMsg.className = "msg";
-if (!slug) {
-venueMsg.className = "msg err";
-venueMsg.textContent = "Please enter a venue slug.";
-return;
-}
-venueMsg.textContent = "Saving venue...";
-try {
-await setDoc(doc(db, "venues", slug), {
-name: nameInput.value.trim() || slug,
-description: descInput.value.trim(),
-updatedAt: serverTimestamp()
-}, { merge: true });
-venueMsg.textContent = Saved venue "${slug}".`;
-await refreshItems(slug);
-} catch (err) {
-venueMsg.className = "msg err";
-venueMsg.textContent = err.message;
-}
-}); 
+  const slug = cleanSlug();
+  venueMsg.className = "msg";
+  if (!slug) {
+    venueMsg.className = "msg err";
+    venueMsg.textContent = "Please enter a business slug.";
+    return;
+  }
+  venueMsg.textContent = "Saving business...";
+  const bizType = getBusinessType();
+  try {
+    await setDoc(doc(db, "venues", slug), {
+      slug,
+      name: nameInput.value.trim() || slug,
+      location: locInput.value.trim(),
+      businessType: bizType,
+      currency: currencyInput.value.trim(),
+      description: descInput.value.trim(),
+      adSummary: buildAdSummary(slug),
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+    venueMsg.textContent = `Saved "${slug}".`;
+    await refreshItems(slug);
+    await refreshPeople(slug);
+  } catch (err) {
+    venueMsg.className = "msg err";
+    venueMsg.textContent = err.message;
+  }
+});
 
 loadItemsBtn.addEventListener("click", async () => {
-const slug = cleanSlug();
-venueMsg.className = "msg";
-if (!slug) {
-venueMsg.className = "msg err";
-venueMsg.textContent = "Please enter a venue slug first.";
-return;
-}
-try {
-const snap = await getDoc(doc(db, "venues", slug));
-if (snap.exists()) {
-const data = snap.data();
-if (data.name) nameInput.value = data.name;
-if (data.description) descInput.value = data.description;
-}
-await refreshItems(slug);
-venueMsg.textContent = Loaded "${slug}".`;
-} catch (err) {
-venueMsg.className = "msg err";
-venueMsg.textContent = err.message;
-}
-}); 
+  const slug = cleanSlug();
+  venueMsg.className = "msg";
+  if (!slug) {
+    venueMsg.className = "msg err";
+    venueMsg.textContent = "Please enter a business slug first.";
+    return;
+  }
+  try {
+    const snap = await getDoc(doc(db, "venues", slug));
+    if (snap.exists()) {
+      const data = snap.data();
+      if (data.name) nameInput.value = data.name;
+      if (data.location) locInput.value = data.location;
+      if (data.currency) currencyInput.value = data.currency;
+      if (data.description) descInput.value = data.description;
+      if (data.businessType) {
+        const hasOption = Array.from(typeSelect.options).some((o) => o.value === data.businessType);
+        if (hasOption) {
+          typeSelect.value = data.businessType;
+          customTypeInput.value = "";
+        } else {
+          customTypeInput.value = data.businessType;
+        }
+      }
+      updateShareLink(slug);
+    }
+    await refreshItems(slug);
+    await refreshPeople(slug);
+    venueMsg.textContent = `Loaded "${slug}".`;
+  } catch (err) {
+    venueMsg.className = "msg err";
+    venueMsg.textContent = err.message;
+  }
+});
 
 itemForm.addEventListener("submit", async (e) => {
-e.preventDefault();
-const slug = cleanSlug();
-itemMsg.className = "msg";
-if (!slug) {
-itemMsg.className = "msg err";
-itemMsg.textContent = "Enter a venue slug in Step 1 first.";
-return;
-}
-itemMsg.textContent = "Adding item...";
-try {
-await addDoc(collection(db, "venues", slug, "items"), {
-name: itemNameInput.value.trim(),
-price: itemPriceInput.value.trim(),
-category: itemCatInput.value.trim(),
-description: itemDescInput.value.trim(),
-createdAt: serverTimestamp()
+  e.preventDefault();
+  const slug = cleanSlug();
+  itemMsg.className = "msg";
+  if (!slug) {
+    itemMsg.className = "msg err";
+    itemMsg.textContent = "Enter a business slug in Step 1 first.";
+    return;
+  }
+  itemMsg.textContent = "Adding item...";
+  try {
+    await setDoc(doc(db, "venues", slug), {
+      slug,
+      name: nameInput.value.trim() || slug,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+
+    await addDoc(collection(db, "venues", slug, "items"), {
+      name: itemNameInput.value.trim(),
+      price: itemPriceInput.value.trim(),
+      category: itemCatInput.value.trim() || getBusinessType(),
+      description: itemDescInput.value.trim(),
+      createdAt: serverTimestamp()
+    });
+    itemNameInput.value = "";
+    itemPriceInput.value = "";
+    itemCatInput.value = "";
+    itemDescInput.value = "";
+    itemMsg.textContent = "Item added.";
+    await refreshItems(slug);
+  } catch (err) {
+    itemMsg.className = "msg err";
+    itemMsg.textContent = err.message;
+  }
 });
-itemNameInput.value = "";
-itemPriceInput.value = "";
-itemCatInput.value = "";
-itemDescInput.value = "";
-itemMsg.textContent = "Item added.";
-await refreshItems(slug);
-} catch (err) {
-itemMsg.className = "msg err";
-itemMsg.textContent = err.message;
-}
-}); 
+
+personForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const slug = cleanSlug();
+  personMsg.className = "msg";
+  if (!slug) {
+    personMsg.className = "msg err";
+    personMsg.textContent = "Enter a business slug in Step 1 first.";
+    return;
+  }
+  personMsg.textContent = "Saving featured person...";
+  try {
+    await setDoc(doc(db, "venues", slug), {
+      slug,
+      name: nameInput.value.trim() || slug,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+
+    await addDoc(collection(db, "venues", slug, "people"), {
+      name: personNameInput.value.trim(),
+      role: personRoleInput.value.trim(),
+      adText: personAdInput.value.trim(),
+      createdAt: serverTimestamp()
+    });
+    personNameInput.value = "";
+    personRoleInput.value = "";
+    personAdInput.value = "";
+    personMsg.textContent = "Featured person saved.";
+    await refreshPeople(slug);
+  } catch (err) {
+    personMsg.className = "msg err";
+    personMsg.textContent = err.message;
+  }
+});
+
+start30mBtn.addEventListener("click", async () => {
+  const slug = cleanSlug();
+  const endTime = Date.now() + 30 * 60 * 1000;
+  if (timerInterval) clearInterval(timerInterval);
+  function tick() {
+    const rem = Math.max(0, endTime - Date.now());
+    const sec = Math.floor(rem / 1000);
+    const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+    const ss = String(sec % 60).padStart(2, "0");
+    launchTimerEl.textContent = rem > 0 ? `${mm}:${ss} Left (30m)` : "30m Complete";
+  }
+  tick();
+  timerInterval = setInterval(tick, 1000);
+
+  if (slug) {
+    try {
+      await setDoc(doc(db, "venues", slug), {
+        slug,
+        launchWindowMinutes: 30,
+        launchStartedAt: Date.now(),
+        launchReadyBy: endTime,
+        adSummary: buildAdSummary(slug)
+      }, { merge: true });
+      pkgMsg.textContent = `30-minute timer started for "${slug}".`;
+    } catch (err) {
+      pkgMsg.textContent = `Timer running locally (${err.message}).`;
+    }
+  } else {
+    pkgMsg.textContent = "30-minute timer started.";
+  }
+});
+
+copyPkgBtn.addEventListener("click", async () => {
+  const slug = sanitizeSlug(slugInput.value) || "your-business";
+  const payload = `${buildAdSummary(slug)}\nWebsite: ${getVenueUrl(slug)}`;
+  try {
+    await navigator.clipboard.writeText(payload);
+    pkgMsg.textContent = "Advertisement and website link copied.";
+  } catch (_) {
+    pkgMsg.textContent = "Copy manually from the preview above.";
+  }
+  setTimeout(() => { pkgMsg.textContent = ""; }, 2500);
+});
 
 async function refreshItems(slug) {
-adminItemsList.innerHTML = <div class="muted"&gt;Loading items...&lt;/div>;
-try {
-const snap = await getDocs(collection(db, "venues", slug, "items"));
-if (snap.empty) {
-adminItemsList.innerHTML = <div class="muted"&gt;No items yet for ${escapeHtml(slug)}.</div>; return; } adminItemsList.innerHTML = ""; snap.forEach((docSnap) =&gt; { const d = docSnap.data(); const row = document.createElement("div"); row.className = "list-item"; row.innerHTML =
-<div>
-<strong>${escapeHtml(d.name || "Untitled")}&lt;/strong&gt; &lt;div class="muted" style="margin-bottom:0;"&gt;${escapeHtml(d.category || "")}${d.category && d.price ? " · " : ""}${escapeHtml(d.price || "")}</div>
-</div>
-<button type="button" class="danger" data-id="${docSnap.id}"&gt;Delete&lt;/button&gt;;
-row.querySelector("button").addEventListener("click", async () => {
-await deleteDoc(doc(db, "venues", slug, "items", docSnap.id));
-await refreshItems(slug);
-});
-adminItemsList.appendChild(row);
-});
-} catch (err) {
-adminItemsList.innerHTML = <div class="msg err"&gt;${escapeHtml(err.message)}</div>`;
-}
-} 
-
-function escapeHtml(str) {
-return str.replace(/[&<>"']/g, (m) => ({
-"&": "&",
-"<": "<",
-">": ">",
-'"': """,
-"'": "'"
-}[m]));
-}
-</script><div id="qrBox" style="background:#141418;border:1px solid #2e2a3b;border-radius:14px;padding:16px;margin-top:16px;color:#f5f5f7;font-family:system-ui,-apple-system,sans-serif;">
-<div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#ff8c1a;font-weight:700;">Venue QR Code</div>
-<div id="qrSlug" style="font-size:16px;font-weight:700;color:#ffd166;margin:4px 0 12px;">test-cafe-pattaya</div>
-<div style="display:flex;justify-content:center;margin-bottom:12px;">
-<div style="background:#ffffff;padding:10px;border-radius:10px;border:2px solid #ff8c1a;">
-<img id="qrImg" src="" alt="Venue QR Code" width="180" height="180" style="display:block;width:180px;height:180px;" />
-</div>
-</div>
-<div id="qrLink" style="background:#0c0c10;border:1px solid #262632;border-radius:8px;padding:8px 10px;font-size:12px;color:#39ff14;word-break:break-all;margin-bottom:10px;"></div>
-<button type="button" id="qrCopyBtn" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ffd166;background:#1f1b12;color:#ffd166;font-weight:600;cursor:pointer;">Copy Link</button>
-<div id="qrMsg" style="font-size:12px;color:#39ff14;margin-top:8px;min-height:16px;"></div>
-</div> 
-
-<script>
-(function () {
-const baseUrl = "https://bizsupport-xi.vercel.app/venue.html?venue=";
-const slugEl = document.getElementById("qrSlug");
-const imgEl = document.getElementById("qrImg");
-const linkEl = document.getElementById("qrLink");
-const btnEl = document.getElementById("qrCopyBtn");
-const msgEl = document.getElementById("qrMsg");
-const inputEl = document.querySelector('input[id*="slug" i], input[name*="slug" i]'); 
-
-function renderQr(raw) {
-const slug = (raw || "test-cafe-pattaya").trim().toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-").replace(/^-|-`$/g, "") || "test-cafe-pattaya";
-const url = baseUrl + encodeURIComponent(slug);
-slugEl.textContent = slug;
-linkEl.textContent = url;
-imgEl.src = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=12&data=" + encodeURIComponent(url);
-} 
-
-if (inputEl) {
-inputEl.addEventListener("input", () => renderQr(inputEl.value));
-renderQr(inputEl.value);
-} else {
-renderQr("test-cafe-pattaya");
-} 
-
-btnEl.addEventListener("click", async () => {
-try {
-await navigator.clipboard.writeText(linkEl.textContent);
-msgEl.textContent = "Copied.";
-} catch (_) {
-msgEl.textContent = "Long-press the link above to copy.";
-}
-setTimeout(() => { msgEl.textContent = ""; }, 2000);
-});
-})();
-</script><div id="promoQrCard" style="background:#141418;border:1px solid #2e2a3b;border-radius:14px;padding:16px;margin-top:16px;color:#f5f5f7;font-family:system-ui,-apple-system,sans-serif;">
-<div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#ff8c1a;font-weight:700;">Scan & Explore</div>
-<div id="promoAdHeadline" style="font-size:17px;font-weight:700;color:#ffd166;margin:4px 0 6px;">Instant Digital Menu & Business Info</div>
-<div id="promoBizDetails" style="font-size:13px;color:#d8b4fe;margin-bottom:12px;">Pattaya • Any Business • Open Daily</div> 
-
-<div style="display:flex;justify-content:center;margin-bottom:12px;">
-<div style="background:#ffffff;padding:10px;border-radius:10px;border:2px solid #ff8c1a;">
-<img id="promoQrImg" src="" alt="Promo QR Code" width="180" height="180" style="display:block;width:180px;height:180px;" />
-</div>
-</div> 
-
-<div id="promoSiteUrl" style="background:#0c0c10;border:1px solid #262632;border-radius:8px;padding:8px 10px;font-size:12px;color:#39ff14;word-break:break-all;margin-bottom:10px;"></div> 
-
-<button type="button" id="promoCopyBtn" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ffd166;background:#1f1b12;color:#ffd166;font-weight:600;cursor:pointer;">
-Copy Website Link
-</button>
-<div id="promoStatusMsg" style="font-size:12px;color:#39ff14;margin-top:8px;min-height:16px;"></div>
-</div> 
-
-<script>
-(function () {
-const baseUrl = "https://bizsupport-xi.vercel.app/venue.html?venue=";
-const slugInput = document.getElementById("bizSlugInput") || document.querySelector('input[id*="slug" i], input[name*="slug" i]');
-const nameInput = document.getElementById("bizNameInput");
-const typeSelect = document.getElementById("bizTypeSelect");
-const customTypeInput = document.getElementById("bizCustomTypeInput");
-const noteInput = document.getElementById("sellItemNote"); 
-
-const headlineEl = document.getElementById("promoAdHeadline");
-const detailsEl = document.getElementById("promoBizDetails");
-const qrImgEl = document.getElementById("promoQrImg");
-const urlEl = document.getElementById("promoSiteUrl");
-const copyBtnEl = document.getElementById("promoCopyBtn");
-const statusEl = document.getElementById("promoStatusMsg"); 
-
-function cleanSlug(raw) {
-return (raw || "test-cafe-pattaya")
-.trim()
-.toLowerCase()
-.replace(/[^a-z0-9-]/g, "-")
-.replace(/-+/g, "-")
-.replace(/^-|-$`/g, "") || "test-cafe-pattaya";
-} 
-
-function updatePromoCard() {
-const slug = cleanSlug(slugInput ? slugInput.value : "");
-const bizName = (nameInput && nameInput.value.trim()) || slug;
-const bizType = (customTypeInput && customTypeInput.value.trim()) || (typeSelect && typeSelect.value) || "Business";
-const adText = (noteInput && noteInput.value.trim()) || "Scan to view items, pricing & details";
-const fullUrl = baseUrl + encodeURIComponent(slug); 
-
-headlineEl.textContent = adText;
-detailsEl.textContent = ``${bizName} • ${bizType}`;
-urlEl.textContent = fullUrl;
-qrImgEl.src = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=12&data=" + encodeURIComponent(fullUrl);
-} 
-
-[slugInput, nameInput, typeSelect, customTypeInput, noteInput].forEach((el) => {
-if (!el) return;
-el.addEventListener("input", updatePromoCard);
-el.addEventListener("change", updatePromoCard);
-}); 
-
-copyBtnEl.addEventListener("click", async () => {
-try {
-await navigator.clipboard.writeText(urlEl.textContent);
-statusEl.textContent = "Website link copied.";
-} catch (_) {
-statusEl.textContent = "Long-press the link above to copy.";
-}
-setTimeout(() => { statusEl.textContent = ""; }, 2000);
-}); 
-
-updatePromoCard();
-})();
-</script>
-<div id="servicePersonAdPanel" style="background:#141418;border:1px solid #2e2a3b;border-radius:14px;padding:16px;margin-top:16px;color:#f5f5f7;font-family:system-ui,-apple-system,sans-serif;">
-<div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#ff8c1a;font-weight:700;">Website & Ad: Service or Person</div>
-<div id="spTargetSlugLabel" style="font-size:16px;font-weight:700;color:#ffd166;margin:4px 0 12px;">test-cafe-pattaya</div> 
-
-<div style="display:grid;gap:14px;">
-<div style="background:#0c0c10;border:1px solid #262632;border-radius:10px;padding:12px;">
-<div style="font-size:13px;font-weight:700;color:#ffd166;margin-bottom:8px;">Add Service (Website & Ad)</div>
-<div style="display:grid;gap:8px;">
-<input id="spServiceName" type="text" placeholder="Service name (e.g. Thai Massage / VIP Table)" style="width:100%;padding:9px 10px;border-radius:8px;background:#141418;color:#f5f5f7;border:1px solid #2e2a3b;box-sizing:border-box;" />
-<input id="spServicePrice" type="text" placeholder="Service price (e.g. 500 THB)" style="width:100%;padding:9px 10px;border-radius:8px;background:#141418;color:#f5f5f7;border:1px solid #2e2a3b;box-sizing:border-box;" />
-<input id="spServiceAd" type="text" placeholder="Ad line for this service (optional)" style="width:100%;padding:9px 10px;border-radius:8px;background:#141418;color:#f5f5f7;border:1px solid #2e2a3b;box-sizing:border-box;" />
-<button type="button" id="spSaveServiceBtn" style="width:100%;padding:10px;border-radius:8px;border:1px solid #39ff14;background:#102212;color:#39ff14;font-weight:700;cursor:pointer;">
-Save Service for Website & Ad
-</button>
-</div>
-</div> 
-
-<div style="background:#0c0c10;border:1px solid #262632;border-radius:10px;padding:12px;">
-<div style="font-size:13px;font-weight:700;color:#d8b4fe;margin-bottom:8px;">Add Featured Person (Website & Ad)</div>
-<div style="display:grid;gap:8px;">
-<input id="spPersonName" type="text" placeholder="Person name (e.g. Somchai / Chef Arun)" style="width:100%;padding:9px 10px;border-radius:8px;background:#141418;color:#f5f5f7;border:1px solid #2e2a3b;box-sizing:border-box;" />
-<input id="spPersonRole" type="text" placeholder="Role or specialty (e.g. Head Therapist / Host)" style="width:100%;padding:9px 10px;border-radius:8px;background:#141418;color:#f5f5f7;border:1px solid #2e2a3b;box-sizing:border-box;" />
-<input id="spPersonAd" type="text" placeholder="Ad highlight for this person (optional)" style="width:100%;padding:9px 10px;border-radius:8px;background:#141418;color:#f5f5f7;border:1px solid #2e2a3b;box-sizing:border-box;" />
-<button type="button" id="spSavePersonBtn" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ff8c1a;background:#241508;color:#ff8c1a;font-weight:700;cursor:pointer;">
-Save Person for Website & Ad
-</button>
-</div>
-</div>
-</div> 
-
-<div id="spLivePreview" style="background:#0c0c10;border:1px solid #2e2a3b;border-radius:10px;padding:12px;margin-top:14px;">
-<div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#39ff14;font-weight:700;margin-bottom:6px;">Website & Ad Preview</div>
-<div id="spPreviewServices" style="font-size:13px;color:#f5f5f7;margin-bottom:8px;">Services: None added yet</div>
-<div id="spPreviewPeople" style="font-size:13px;color:#ffd166;margin-bottom:8px;">People: None added yet</div>
-<div id="spPreviewLink" style="font-size:12px;color:#39ff14;word-break:break-all;margin-bottom:10px;"></div>
-<div style="display:flex;justify-content:center;">
-<div style="background:#ffffff;padding:8px;border-radius:8px;border:2px solid #ff8c1a;">
-<img id="spPreviewQr" src="" alt="Showcase QR Code" width="150" height="150" style="display:block;width:150px;height:150px;" />
-</div>
-</div>
-</div> 
-
-<div id="spStatusMsg" style="font-size:12px;color:#39ff14;margin-top:10px;min-height:16px;"></div>
-</div> 
-
-<script type="module">
-import { firebaseConfig } from "./firebase-config.js";
-import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import { getFirestore, doc, setDoc, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js"; 
-
-const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-const db = getFirestore(app); 
-
-const BASE_VENUE_URL = "https://bizsupport-xi.vercel.app/venue.html?venue=";
-const slugField =
-document.getElementById("bizSlugInput") ||
-document.querySelector('input[id*="slug" i], input[name*="slug" i]'); 
-
-const serviceNameEl = document.getElementById("spServiceName");
-const servicePriceEl = document.getElementById("spServicePrice");
-const serviceAdEl = document.getElementById("spServiceAd");
-const saveServiceBtn = document.getElementById("spSaveServiceBtn"); 
-
-const personNameEl = document.getElementById("spPersonName");
-const personRoleEl = document.getElementById("spPersonRole");
-const personAdEl = document.getElementById("spPersonAd");
-const savePersonBtn = document.getElementById("spSavePersonBtn"); 
-
-const targetSlugEl = document.getElementById("spTargetSlugLabel");
-const previewServicesEl = document.getElementById("spPreviewServices");
-const previewPeopleEl = document.getElementById("spPreviewPeople");
-const previewLinkEl = document.getElementById("spPreviewLink");
-const previewQrEl = document.getElementById("spPreviewQr");
-const statusEl = document.getElementById("spStatusMsg"); 
-
-function cleanSlug(raw) {
-return (raw || "test-cafe-pattaya")
-.trim()
-.toLowerCase()
-.replace(/[^a-z0-9-]/g, "-")
-.replace(/-+/g, "-")
-.replace(/^-|-$`/g, "") || "test-cafe-pattaya";
-} 
-
-async function refreshShowcase() {
-const slug = cleanSlug(slugField ? slugField.value : "");
-const url = BASE_VENUE_URL + encodeURIComponent(slug);
-targetSlugEl.textContent = slug;
-previewLinkEl.textContent = url;
-previewQrEl.src = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=12&data=" + encodeURIComponent(url); 
-
-try {
-const [itemsSnap, peopleSnap] = await Promise.all([
-getDocs(collection(db, "venues", slug, "items")),
-getDocs(collection(db, "venues", slug, "people"))
-]); 
-
-const services = itemsSnap.docs.map((d) => {
-const data = d.data();
-return ``${data.name || "Service"}latex
-{data.price ? ` ( 
-
-{data.price}): ""}${data.adText ? -${data.adText}: ""};
-}); 
-
-const people = peopleSnap.docs.map((d) => {
-const data = d.data();
-return ${data.name || "Person"}${data.role ? [latex
-{data.role}]` : ""} 
-
-{data.adText ? - ${data.adText}: ""};
-}); 
-
-previewServicesEl.textContent = services.length ? Services & Offers:${services.join(" | ")}: "Services & Offers: None added yet"; previewPeopleEl.textContent = people.length ?Featured People: ${people.join(" | ")} : "Featured People: None added yet";
-} catch (_) {
-previewServicesEl.textContent = "Services & Offers: Ready to add";
-previewPeopleEl.textContent = "Featured People: Ready to add";
-}
-} 
-
-saveServiceBtn.addEventListener("click", async () => {
-const slug = cleanSlug(slugField ? slugField.value : "");
-const name = (serviceNameEl.value || "").trim();
-const price = (servicePriceEl.value || "").trim();
-const adText = (serviceAdEl.value || "").trim(); 
-
-if (!name && !price) {
-statusEl.textContent = "Enter a service name or price first.";
-return;
-} 
-
-try {
-await setDoc(doc(db, "venues", slug), { slug, updatedAt: Date.now() }, { merge: true });
-await addDoc(collection(db, "venues", slug, "items"), {
-name: name || "Service",
-price,
-adText,
-description: adText || name,
-showInAd: true,
-createdAt: Date.now()
-}); 
-
-serviceNameEl.value = "";
-servicePriceEl.value = "";
-serviceAdEl.value = "";
-statusEl.textContent = Service saved for${slug}.; await refreshShowcase(); } catch (err) { statusEl.textContent =Could not save service: ${err.message};
-}
-}); 
-
-savePersonBtn.addEventListener("click", async () => {
-const slug = cleanSlug(slugField ? slugField.value : "");
-const name = (personNameEl.value || "").trim();
-const role = (personRoleEl.value || "").trim();
-const adText = (personAdEl.value || "").trim(); 
-
-if (!name && !role) {
-statusEl.textContent = "Enter a person's name or role first.";
-return;
-} 
-
-try {
-await setDoc(doc(db, "venues", slug), { slug, updatedAt: Date.now() }, { merge: true });
-await addDoc(collection(db, "venues", slug, "people"), {
-name: name || "Team Member",
-role,
-adText,
-showInAd: true,
-createdAt: Date.now()
-}); 
-
-personNameEl.value = "";
-personRoleEl.value = "";
-personAdEl.value = "";
-statusEl.textContent = Featured person saved for${slug}.; await refreshShowcase(); } catch (err) { statusEl.textContent =Could not save person: ${err.message}`;
-}
-}); 
-
-if (slugField) {
-slugField.addEventListener("input", refreshShowcase);
-slugField.addEventListener("change", refreshShowcase);
-} 
-
-refreshShowcase();
-</script>
-  <div id="globalBizQrPanel" style="background:#141418;border:1px solid #2e2a3b;border-radius:14px;padding:16px;margin-top:16px;color:#f5f5f7;font-family:system-ui,-apple-system,sans-serif;">
-  <div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#ff8c1a;font-weight:700;">Worldwide Business &amp; QR Builder</div>
-  <div id="globalBizTitle" style="font-size:17px;font-weight:700;color:#ffd166;margin:4px 0 12px;">my-business</div>
-
-  <div style="display:grid;gap:10px;margin-bottom:14px;">
-    <input id="globalBizSlug" type="text" placeholder="Business slug (e.g. downtown-roasters or global-stay)" style="width:100%;padding:9px 10px;border-radius:8px;background:#0c0c10;color:#f5f5f7;border:1px solid #262632;box-sizing:border-box;" />
-    <input id="globalBizName" type="text" placeholder="Business name (any city or country)" style="width:100%;padding:9px 10px;border-radius:8px;background:#0c0c10;color:#f5f5f7;border:1px solid #262632;box-sizing:border-box;" />
-    <input id="globalBizLocation" type="text" placeholder="Location (e.g. Tokyo, London, Mumbai, New York)" style="width:100%;padding:9px 10px;border-radius:8px;background:#0c0c10;color:#f5f5f7;border:1px solid #262632;box-sizing:border-box;" />
-
-    <div style="display:grid;gap:8px;">
-      <select id="globalBizType" style="width:100%;padding:9px 10px;border-radius:8px;background:#0c0c10;color:#f5f5f7;border:1px solid #2e2a3b;">
-        <option value="Cafe & Restaurant">Cafe &amp; Restaurant</option>
-        <option value="Hotel & Property">Hotel &amp; Property</option>
-        <option value="Retail & Store">Retail &amp; Store</option>
-        <option value="Salon & Wellness">Salon &amp; Wellness</option>
-        <option value="Agency & Services">Agency &amp; Services</option>
-        <option value="Events & Nightlife">Events &amp; Nightlife</option>
-        <option value="Other">Other</option>
-      </select>
-      <input id="globalCustomType" type="text" placeholder="Or type any business type (optional)" style="width:100%;padding:9px 10px;border-radius:8px;background:#0c0c10;color:#f5f5f7;border:1px solid #262632;box-sizing:border-box;" />
-      <input id="globalCurrency" type="text" placeholder="Currency (e.g. USD, EUR, GBP, INR, THB)" style="width:100%;padding:9px 10px;border-radius:8px;background:#0c0c10;color:#f5f5f7;border:1px solid #262632;box-sizing:border-box;" />
-    </div>
-
-    <div style="border-top:1px solid #262632;padding-top:10px;">
-      <div style="font-size:12px;font-weight:700;color:#ffd166;margin-bottom:8px;">What You Sell, Service or Person (Website &amp; Ad)</div>
-      <div style="display:grid;gap:8px;">
-        <input id="globalOfferName" type="text" placeholder="Product, service, or person name" style="width:100%;padding:9px 10px;border-radius:8px;background:#0c0c10;color:#f5f5f7;border:1px solid #262632;box-sizing:border-box;" />
-        <input id="globalOfferRoleOrPrice" type="text" placeholder="Price or person role (e.g. 25 USD or Lead Stylist)" style="width:100%;padding:9px 10px;border-radius:8px;background:#0c0c10;color:#f5f5f7;border:1px solid #262632;box-sizing:border-box;" />
-        <input id="globalAdCopy" type="text" placeholder="Advertisement line for website & QR card (optional)" style="width:100%;padding:9px 10px;border-radius:8px;background:#0c0c10;color:#f5f5f7;border:1px solid #262632;box-sizing:border-box;" />
-
-        <div style="display:grid;gap:8px;">
-          <button type="button" id="globalSaveItemBtn" style="width:100%;padding:10px;border-radius:8px;border:1px solid #39ff14;background:#102212;color:#39ff14;font-weight:700;cursor:pointer;">
-            Save Business &amp; Item/Service
-          </button>
-          <button type="button" id="globalSavePersonBtn" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ff8c1a;background:#241508;color:#ff8c1a;font-weight:700;cursor:pointer;">
-            Save Featured Person for Ad &amp; Site
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="globalAdSummary" style="background:#0c0c10;border:1px solid #2e2a3b;border-radius:10px;padding:10px;font-size:12px;color:#d8b4fe;margin-bottom:12px;"></div>
-
-  <div style="display:flex;justify-content:center;margin-bottom:12px;">
-    <div style="background:#ffffff;padding:10px;border-radius:10px;border:2px solid #ff8c1a;">
-      <img id="globalQrImg" src="" alt="Global Business QR Code" width="180" height="180" style="display:block;width:180px;height:180px;" />
-    </div>
-  </div>
-
-  <div id="globalQrUrl" style="background:#0c0c10;border:1px solid #262632;border-radius:8px;padding:8px 10px;font-size:12px;color:#39ff14;word-break:break-all;margin-bottom:10px;"></div>
-
-  <button type="button" id="globalCopyBtn" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ffd166;background:#1f1b12;color:#ffd166;font-weight:600;cursor:pointer;">
-    Copy Link
-  </button>
-
-  <div id="globalStatusMsg" style="font-size:12px;color:#39ff14;margin-top:8px;min-height:16px;"></div>
-</div>
-
-<script type="module">
-  import { firebaseConfig } from "./firebase-config.js";
-  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-  import { getFirestore, doc, setDoc, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-
-  const BASE_VENUE_URL = "https://bizsupport-xi.vercel.app/venue.html?venue=";
-  const slugEl = document.getElementById("globalBizSlug");
-  const nameEl = document.getElementById("globalBizName");
-  const locEl = document.getElementById("globalBizLocation");
-  const typeEl = document.getElementById("globalBizType");
-  const customTypeEl = document.getElementById("globalCustomType");
-  const currencyEl = document.getElementById("globalCurrency");
-  const offerNameEl = document.getElementById("globalOfferName");
-  const offerRolePriceEl = document.getElementById("globalOfferRoleOrPrice");
-  const adCopyEl = document.getElementById("globalAdCopy");
-  const saveItemBtn = document.getElementById("globalSaveItemBtn");
-  const savePersonBtn = document.getElementById("globalSavePersonBtn");
-  const copyBtn = document.getElementById("globalCopyBtn");
-
-  const titleOut = document.getElementById("globalBizTitle");
-  const summaryOut = document.getElementById("globalAdSummary");
-  const qrImgOut = document.getElementById("globalQrImg");
-  const urlOut = document.getElementById("globalQrUrl");
-  const statusOut = document.getElementById("globalStatusMsg");
-
-  function cleanSlug(raw) {
-    return (raw || "my-business")
-      .trim()
-      .toLowerCase()
-      .replace(/[^a-z0-9-]/g, "-")
-      .replace(/-+/g, "-")
-      .replace(/^-|-$/g, "") || "my-business";
-  }
-
-  function getBizMeta() {
-    const slug = cleanSlug(slugEl.value);
-    const name = (nameEl.value || "").trim() || slug;
-    const location = (locEl.value || "").trim() || "Worldwide";
-    const bizType = (customTypeEl.value || "").trim() || typeEl.value || "Business";
-    const currency = (currencyEl.value || "").trim();
-    const adText = (adCopyEl.value || "").trim() || "Scan for details, offers & direct info";
-    return { slug, name, location, bizType, currency, adText };
-  }
-
-  function updateGlobalView() {
-    const meta = getBizMeta();
-    const url = BASE_VENUE_URL + encodeURIComponent(meta.slug);
-
-    titleOut.textContent = `${meta.name} (${meta.location})`;
-    summaryOut.textContent = `${meta.bizType} • ${meta.location}${meta.currency ? ` • ${meta.currency}` : ""} — ${meta.adText}`;
-    urlOut.textContent = url;
-    qrImgOut.src = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=12&data=" + encodeURIComponent(url);
-  }
-
-  async function saveVenueBase(meta) {
-    await setDoc(doc(db, "venues", meta.slug), {
-      slug: meta.slug,
-      name: meta.name,
-      location: meta.location,
-      businessType: meta.bizType,
-      currency: meta.currency,
-      description: `${meta.bizType} • ${meta.location} — ${meta.adText}`,
-      updatedAt: Date.now()
-    }, { merge: true });
-  }
-
-  [slugEl, nameEl, locEl, typeEl, customTypeEl, currencyEl, adCopyEl].forEach((el) => {
-    el.addEventListener("input", updateGlobalView);
-    el.addEventListener("change", updateGlobalView);
-  });
-
-  saveItemBtn.addEventListener("click", async () => {
-    const meta = getBizMeta();
-    slugEl.value = meta.slug;
-    const itemName = (offerNameEl.value || "").trim();
-    const rawPrice = (offerRolePriceEl.value || "").trim();
-    const price = rawPrice && meta.currency && !rawPrice.toUpperCase().includes(meta.currency.toUpperCase())
-      ? `${rawPrice} ${meta.currency}`
-      : rawPrice;
-
-    try {
-      await saveVenueBase(meta);
-      if (itemName || price) {
-        await addDoc(collection(db, "venues", meta.slug, "items"), {
-          name: itemName || "Featured Offer",
-          price,
-          category: meta.bizType,
-          adText: meta.adText,
-          description: meta.adText,
-          showInAd: true,
-          createdAt: Date.now()
-        });
-      }
-      offerNameEl.value = "";
-      offerRolePriceEl.value = "";
-      updateGlobalView();
-      statusOut.textContent = `Saved for ${meta.location} and QR is ready.`;
-    } catch (err) {
-      statusOut.textContent = `QR ready. Save error: ${err.message}`;
-    }
-  });
-
-  savePersonBtn.addEventListener("click", async () => {
-    const meta = getBizMeta();
-    slugEl.value = meta.slug;
-    const personName = (offerNameEl.value || "").trim();
-    const role = (offerRolePriceEl.value || "").trim();
-
-    if (!personName && !role) {
-      statusOut.textContent = "Enter a person's name or role first.";
+  adminItemsList.innerHTML = `<div class="muted">Loading items...</div>`;
+  try {
+    const snap = await getDocs(collection(db, "venues", slug, "items"));
+    if (snap.empty) {
+      adminItemsList.innerHTML = `<div class="muted">No items yet for ${escapeHtml(slug)}.</div>`;
       return;
     }
-
-    try {
-      await saveVenueBase(meta);
-      await addDoc(collection(db, "venues", meta.slug, "people"), {
-        name: personName || "Featured Team Member",
-        role,
-        location: meta.location,
-        adText: meta.adText,
-        showInAd: true,
-        createdAt: Date.now()
+    adminItemsList.innerHTML = "";
+    snap.forEach((docSnap) => {
+      const d = docSnap.data();
+      const row = document.createElement("div");
+      row.className = "list-item";
+      row.innerHTML = `
+        <div>
+          <strong>${escapeHtml(d.name || "Untitled")}</strong>
+          <div class="muted" style="margin-bottom:0;">${escapeHtml(d.category || "")}${d.category && d.price ? " · " : ""}${escapeHtml(d.price || "")}</div>
+        </div>
+        <button type="button" class="danger" data-id="${docSnap.id}">Delete</button>
+      `;
+      row.querySelector("button").addEventListener("click", async () => {
+        await deleteDoc(doc(db, "venues", slug, "items", docSnap.id));
+        await refreshItems(slug);
       });
-      offerNameEl.value = "";
-      offerRolePriceEl.value = "";
-      updateGlobalView();
-      statusOut.textContent = `Featured person saved for ${meta.name}.`;
-    } catch (err) {
-      statusOut.textContent = `QR ready. Save error: ${err.message}`;
-    }
-  });
-
-  copyBtn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(urlOut.textContent);
-      statusOut.textContent = "Link copied.";
-    } catch (_) {
-      statusOut.textContent = "Long-press the link above to copy.";
-    }
-    setTimeout(() => { statusOut.textContent = ""; }, 2000);
-  });
-
-  updateGlobalView();
-</script>
-</body>
-</html> 
-
-return;
-}
-const base = ``${window.location.origin}/venue.html?venue=
+      adminItemsList.appendChild(row);
+    });
+  } catch (err) {
+    admin
