@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Venue Menu & Property</title>
+  <style>
+    :root {
+      --bg: #0c0a09;
+      --card: #171412;
+      --border: #2c2520;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --accent: #f97316;
+      --gold: #eab308;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 20px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .slug {
+      color: var(--gold);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    h1 { font-size: 26px; margin-top: 4px; color: var(--accent); }
+    .sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+    .grid { display: grid; gap: 12px; }
+    .item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .item-title { font-weight: 700; font-size: 16px; }
+    .item-cat {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 999px;
+      padding: 2px 8px;
+      margin-top: 6px;
+    }
+    .item-desc { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .price { font-weight: 700; color: var(--gold); white-space: nowrap; font-size: 16px; }
+    .status { color: var(--muted); padding: 24px 0; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="slug" id="venue-slug">VENUE</div>
+      <h1 id="venue-title">Loading Menu...</h1>
+      <div class="sub" id="venue-info">Add <code>?venue=your-venue-slug</code> to the URL</div>
+    </div>
+    <div id="items-list" class="grid">
+      <div class="status">Loading items...</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      collection,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+    import { firebaseConfig } from "./firebase-config.js";
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const params = new URLSearchParams(window.location.search);
+    const slug = (params.get("venue") || "demo-venue").trim().toLowerCase();
+
+    const slugEl = document.getElementById("venue-slug");
+    const titleEl = document.getElementById("venue-title");
+    const infoEl = document.getElementById("venue-info");
+    const listEl = document.getElementById("items-list");
+
+    slugEl.textContent = slug;
+
+    async function loadVenue() {
+      try {
+        const venueRef = doc(db, "venues", slug);
+        const venueSnap = await getDoc(venueRef);
+        if (venueSnap.exists()) {
+          const v = venueSnap.data();
+          titleEl.textContent = v.name || slug;
+          infoEl.textContent = v.description || "Digital Menu & Property Guide";
+        } else {
+          titleEl.textContent = slug;
+          infoEl.textContent = "Digital Menu & Property Guide";
+        }
+
+        const itemsSnap = await getDocs(collection(db, "venues", slug, "items"));
+        if (itemsSnap.empty) {
+          listEl.innerHTML = `<div class="status">No items listed yet for <strong>${slug}</strong>.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = "";
+        itemsSnap.forEach((docSnap) => {
+          const item = docSnap.data();
+          const card = document.createElement("div");
+          card.className = "item";
+          card.innerHTML = `
+            <div>
+              <div class="item-title">${escapeHtml(item.name || "Untitled")}</div>
+              ${item.description ? `<div class="item-desc">${escapeHtml(item.description)}</div>` : ""}
+              ${item.category ? `<span class="item-cat">${escapeHtml(item.category)}</span>` : ""}
+            </div>
+            <div class="price">${item.price !== undefined && item.price !== "" ? escapeHtml(String(item.price)) : ""}</div>
+          `;
+          listEl.appendChild(card);
+        });
+      } catch (err) {
+        titleEl.textContent = "Unable to load venue";
+        listEl.innerHTML = `<div class="status">${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[m]));
+    }
+
+    loadVenue();
+  </script>
+</body>
+</html>
