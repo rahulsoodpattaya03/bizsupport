@@ -123,6 +123,30 @@ input[type="color"] {
   padding: 4px 6px;
   cursor: pointer;
 }
+.color-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+.color-field input[type="color"] {
+  width: 40px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--border-highlight);
+  border-radius: 6px;
+  background: transparent;
+  flex-shrink: 0;
+}
+.color-hex-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
 input:focus, textarea:focus, select:focus {
   outline: none;
   border-color: var(--saffron);
@@ -328,6 +352,34 @@ button.danger {
   text-transform: uppercase;
   color: #39ff14;
 }
+.qr-poster.shape-circle-frame {
+  border-radius: 36px;
+}
+.qr-poster.shape-circle-frame .qr-code-box {
+  border-radius: 999px;
+  padding: 20px;
+}
+.qr-poster.shape-circle-frame .qr-code-box img {
+  border-radius: 999px;
+}
+.qr-poster.shape-sharp-pro {
+  border-radius: 4px;
+}
+.qr-poster.shape-sharp-pro .qr-code-box,
+.qr-poster.shape-sharp-pro .qr-code-box img {
+  border-radius: 2px;
+}
+.qr-center-badge.badge-circle {
+  border-radius: 999px;
+}
+.qr-center-badge.badge-diamond {
+  border-radius: 8px;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.qr-center-badge.badge-diamond span {
+  transform: rotate(-45deg);
+  display: inline-block;
+}
 .sub-heading {
   font-size: 13px;
   font-weight: 700;
@@ -505,12 +557,18 @@ button.danger {
 
         <div>
           <label for="qr-fg-color">QR Pattern Color</label>
-          <input id="qr-fg-color" type="color" value="#121218" />
+          <div class="color-field">
+            <input id="qr-fg-color" type="color" value="#09090d" />
+            <span class="color-hex-label" id="qr-fg-hex">#09090d</span>
+          </div>
         </div>
 
         <div>
           <label for="qr-accent-color">Card Accent &amp; Border Color</label>
-          <input id="qr-accent-color" type="color" value="#ff7a1a" />
+          <div class="color-field">
+            <input id="qr-accent-color" type="color" value="#09090d" />
+            <span class="color-hex-label" id="qr-accent-hex">#09090d</span>
+          </div>
         </div>
 
         <div>
@@ -522,6 +580,24 @@ button.danger {
           <label for="qr-cta-text">Bottom Scan Callout</label>
           <input id="qr-cta-text" type="text" maxlength="34" value="SCAN FOR MENU & DETAILS" />
         </div>
+
+        <div>
+          <label for="qr-shape">QR Frame &amp; Card Shape</label>
+          <select id="qr-shape">
+            <option value="rounded">Rounded Card &amp; Soft Corners</option>
+            <option value="circle-frame">Circular QR Window &amp; Pill Card</option>
+            <option value="sharp-pro">Sharp Geometric Pro Card</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="qr-badge-shape">Center Badge Shape</label>
+          <select id="qr-badge-shape">
+            <option value="rounded">Rounded Square</option>
+            <option value="circle">Circle</option>
+            <option value="diamond">Diamond</option>
+          </select>
+        </div>
       </div>
 
       <div class="qr-stage">
@@ -531,7 +607,7 @@ button.danger {
           <div class="qr-poster-sub" id="qr-poster-sub">Tap or scan camera to open</div>
           <div class="qr-code-box" id="qr-code-box">
             <img id="qr-img" crossorigin="anonymous" src="" alt="Custom Business QR Code" width="196" height="196" />
-            <div class="qr-center-badge" id="qr-center-badge">YB</div>
+            <div class="qr-center-badge" id="qr-center-badge"><span id="qr-center-badge-text">YB</span></div>
           </div>
           <div class="qr-poster-cta" id="qr-poster-cta">SCAN FOR MENU &amp; DETAILS</div>
         </div>
@@ -625,8 +701,12 @@ const adPreviewEl = document.getElementById("ad-preview-text");
 const qrThemeSelect = document.getElementById("qr-theme");
 const qrFgColorInput = document.getElementById("qr-fg-color");
 const qrAccentColorInput = document.getElementById("qr-accent-color");
+const qrFgHexEl = document.getElementById("qr-fg-hex");
+const qrAccentHexEl = document.getElementById("qr-accent-hex");
 const qrBadgeTextInput = document.getElementById("qr-badge-text");
 const qrCtaTextInput = document.getElementById("qr-cta-text");
+const qrShapeSelect = document.getElementById("qr-shape");
+const qrBadgeShapeSelect = document.getElementById("qr-badge-shape");
 
 const qrPosterEl = document.getElementById("qr-poster");
 const qrPosterTagEl = document.getElementById("qr-poster-tag");
@@ -635,6 +715,7 @@ const qrPosterSubEl = document.getElementById("qr-poster-sub");
 const qrCodeBoxEl = document.getElementById("qr-code-box");
 const qrImgEl = document.getElementById("qr-img");
 const qrCenterBadgeEl = document.getElementById("qr-center-badge");
+const qrCenterBadgeTextEl = document.getElementById("qr-center-badge-text");
 const qrPosterCtaEl = document.getElementById("qr-poster-cta");
 
 const pkgLinkEl = document.getElementById("pkg-link-text");
@@ -769,12 +850,22 @@ function getActiveQrStyle() {
   return base;
 }
 
+function syncColorHexLabels() {
+  if (qrFgHexEl && qrFgColorInput) {
+    qrFgHexEl.textContent = qrFgColorInput.value.toUpperCase();
+  }
+  if (qrAccentHexEl && qrAccentColorInput) {
+    qrAccentHexEl.textContent = qrAccentColorInput.value.toUpperCase();
+  }
+}
+
 function applyThemeInputsFromPreset() {
   const presetKey = qrThemeSelect ? qrThemeSelect.value : "saffron-dark";
   const preset = QR_THEMES[presetKey];
   if (!preset) return;
   if (qrFgColorInput) qrFgColorInput.value = preset.qrFg;
   if (qrAccentColorInput) qrAccentColorInput.value = preset.accent;
+  syncColorHexLabels();
 }
 
 function buildAdSummary(slug) {
@@ -829,11 +920,25 @@ function updateShareLink(rawSlug) {
     qrCodeBoxEl.style.background = style.qrBg;
     qrCodeBoxEl.style.borderColor = style.accent;
   }
+  const shapeMode = qrShapeSelect ? qrShapeSelect.value : "rounded";
+  const badgeShapeMode = qrBadgeShapeSelect ? qrBadgeShapeSelect.value : "rounded";
+
+  if (qrPosterEl) {
+    qrPosterEl.classList.remove("shape-circle-frame", "shape-sharp-pro");
+    if (shapeMode === "circle-frame") qrPosterEl.classList.add("shape-circle-frame");
+    if (shapeMode === "sharp-pro") qrPosterEl.classList.add("shape-sharp-pro");
+  }
+
   if (qrCenterBadgeEl) {
-    qrCenterBadgeEl.textContent = initials;
+    qrCenterBadgeEl.classList.remove("badge-circle", "badge-diamond");
+    if (badgeShapeMode === "circle") qrCenterBadgeEl.classList.add("badge-circle");
+    if (badgeShapeMode === "diamond") qrCenterBadgeEl.classList.add("badge-diamond");
     qrCenterBadgeEl.style.background = style.badgeBg;
     qrCenterBadgeEl.style.color = style.badgeText;
     qrCenterBadgeEl.style.borderColor = style.accent;
+  }
+  if (qrCenterBadgeTextEl) {
+    qrCenterBadgeTextEl.textContent = initials;
   }
   if (qrPosterCtaEl) {
     qrPosterCtaEl.textContent = ctaText.toUpperCase();
@@ -857,13 +962,16 @@ function cleanSlug() {
 if (qrThemeSelect) {
   qrThemeSelect.addEventListener("change", () => {
     applyThemeInputsFromPreset();
-    updateShareLink(slugInput ? slugInput.value : "");
+    applyThemeInputsFromPreset();
+syncColorHexLabels();
+updateShareLink(slugInput ? slugInput.value : "");
   });
 }
 
 if (qrFgColorInput) {
   qrFgColorInput.addEventListener("input", () => {
     if (qrThemeSelect) qrThemeSelect.value = "custom";
+    syncColorHexLabels();
     updateShareLink(slugInput ? slugInput.value : "");
   });
 }
@@ -871,11 +979,12 @@ if (qrFgColorInput) {
 if (qrAccentColorInput) {
   qrAccentColorInput.addEventListener("input", () => {
     if (qrThemeSelect) qrThemeSelect.value = "custom";
+    syncColorHexLabels();
     updateShareLink(slugInput ? slugInput.value : "");
   });
 }
 
-[slugInput, nameInput, locInput, typeSelect, customTypeInput, currencyInput, descInput, websiteInput, qrTargetModeSelect, qrBadgeTextInput, qrCtaTextInput].forEach((el) => {
+[slugInput, nameInput, locInput, typeSelect, customTypeInput, currencyInput, descInput, websiteInput, qrTargetModeSelect, qrBadgeTextInput, qrCtaTextInput, qrShapeSelect, qrBadgeShapeSelect].forEach((el) => {
   if (!el) return;
   el.addEventListener("input", () => updateShareLink(slugInput ? slugInput.value : ""));
   el.addEventListener("change", () => updateShareLink(slugInput ? slugInput.value : ""));
@@ -947,6 +1056,8 @@ if (saveVenueBtn) {
         qrAccentColor: qrAccentColorInput ? qrAccentColorInput.value : "#ff7a1a",
         qrBadgeText: qrBadgeTextInput ? qrBadgeTextInput.value.trim() : "",
         qrCtaText: qrCtaTextInput ? qrCtaTextInput.value.trim() : "SCAN FOR MENU & DETAILS",
+        qrShape: qrShapeSelect ? qrShapeSelect.value : "rounded",
+        qrBadgeShape: qrBadgeShapeSelect ? qrBadgeShapeSelect.value : "rounded",
         adSummary: buildAdSummary(slug),
         updatedAt: serverTimestamp()
       }, { merge: true });
@@ -988,6 +1099,8 @@ if (loadItemsBtn) {
         if (qrAccentColorInput && data.qrAccentColor) qrAccentColorInput.value = data.qrAccentColor;
         if (qrBadgeTextInput) qrBadgeTextInput.value = data.qrBadgeText || "";
         if (qrCtaTextInput && data.qrCtaText) qrCtaTextInput.value = data.qrCtaText;
+        if (qrShapeSelect && data.qrShape) qrShapeSelect.value = data.qrShape;
+        if (qrBadgeShapeSelect && data.qrBadgeShape) qrBadgeShapeSelect.value = data.qrBadgeShape;
         if (data.businessType && typeSelect && customTypeInput) {
           const hasOption = Array.from(typeSelect.options).some((o) => o.value === data.businessType);
           if (hasOption) {
@@ -1154,21 +1267,38 @@ if (downloadQrBtn) {
 
       ctx.drawImage(qrImgEl, qrX, qrY, qrSize, qrSize);
 
-      // Center badge
+      // Center badge shape
+      const badgeShapeMode = qrBadgeShapeSelect ? qrBadgeShapeSelect.value : "rounded";
       const badgeW = 94;
       const badgeH = 94;
       const bx = w / 2 - badgeW / 2;
       const by = qrY + qrSize / 2 - badgeH / 2;
+      ctx.save();
       ctx.fillStyle = style.badgeBg;
-      ctx.fillRect(bx, by, badgeW, badgeH);
       ctx.strokeStyle = style.accent;
       ctx.lineWidth = 5;
-      ctx.strokeRect(bx, by, badgeW, badgeH);
+      if (badgeShapeMode === "circle") {
+        ctx.beginPath();
+        ctx.arc(w / 2, by + badgeH / 2, badgeW / 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      } else if (badgeShapeMode === "diamond") {
+        ctx.translate(w / 2, by + badgeH / 2);
+        ctx.rotate(Math.PI / 4);
+        ctx.fillRect(-badgeW / 2.4, -badgeH / 2.4, badgeW / 1.2, badgeH / 1.2);
+        ctx.strokeRect(-badgeW / 2.4, -badgeH / 2.4, badgeW / 1.2, badgeH / 1.2);
+        ctx.rotate(-Math.PI / 4);
+        ctx.translate(-w / 2, -(by + badgeH / 2));
+      } else {
+        ctx.fillRect(bx, by, badgeW, badgeH);
+        ctx.strokeRect(bx, by, badgeW, badgeH);
+      }
 
       ctx.fillStyle = style.badgeText;
       ctx.font = "800 28px system-ui, -apple-system, sans-serif";
       ctx.textBaseline = "middle";
       ctx.fillText(initials, w / 2, by + badgeH / 2);
+      ctx.restore();
 
       // Bottom CTA
       ctx.textBaseline = "alphabetic";
