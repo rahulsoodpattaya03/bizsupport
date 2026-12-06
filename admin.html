@@ -118,6 +118,11 @@ input, textarea, select {
   font-family: inherit;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
+input[type="color"] {
+  height: 44px;
+  padding: 4px 6px;
+  cursor: pointer;
+}
 input:focus, textarea:focus, select:focus {
   outline: none;
   border-color: var(--saffron);
@@ -160,6 +165,11 @@ button.accent-gold {
   background: rgba(250, 204, 21, 0.12);
   color: var(--gold);
   border: 1px solid var(--gold);
+}
+button.accent-purple {
+  background: rgba(168, 85, 247, 0.14);
+  color: var(--purple);
+  border: 1px solid var(--purple);
 }
 button.danger {
   background: rgba(239, 68, 68, 0.1);
@@ -226,22 +236,97 @@ button.danger {
 .hidden {
   display: none;
 }
-.qr-wrap {
+
+/* Custom Branded QR Studio */
+.qr-customizer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.qr-customizer-grid .full {
+  grid-column: 1 / -1;
+}
+.qr-stage {
   display: flex;
   justify-content: center;
-  margin: 16px 0 8px;
+  margin: 18px 0 12px;
 }
-.qr-frame {
-  background: #ffffff;
+.qr-poster {
+  width: 100%;
+  max-width: 310px;
+  border-radius: 20px;
+  padding: 20px 18px 18px;
+  text-align: center;
+  background: #121218;
+  border: 2px solid #ff7a1a;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+  transition: all 0.2s ease;
+}
+.qr-poster-tag {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ff7a1a;
+  margin-bottom: 4px;
+}
+.qr-poster-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #f7f7fb;
+  letter-spacing: -0.01em;
+  margin-bottom: 2px;
+}
+.qr-poster-sub {
+  font-size: 12px;
+  color: #a1a1b5;
+  margin-bottom: 14px;
+}
+.qr-code-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 12px;
-  border-radius: 14px;
-  border: 2px solid var(--saffron);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  border-radius: 16px;
+  background: #ffffff;
+  border: 2px solid #ff7a1a;
 }
-.qr-frame img {
+.qr-code-box img {
   display: block;
-  width: 184px;
-  height: 184px;
+  width: 196px;
+  height: 196px;
+  border-radius: 8px;
+}
+.qr-center-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 12px;
+  background: #09090d;
+  color: #facc15;
+  border: 2px solid #ff7a1a;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+.qr-poster-cta {
+  margin-top: 14px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #39ff14;
 }
 .sub-heading {
   font-size: 13px;
@@ -252,6 +337,11 @@ button.danger {
   margin-top: 14px;
   margin-bottom: 6px;
 }
+@media (max-width: 520px) {
+  .qr-customizer-grid {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
 <body>
@@ -261,7 +351,7 @@ button.danger {
       <div>
         <div class="eyebrow">Global Business Onboarding Console</div>
         <h1>Venue &amp; Business Admin</h1>
-        <p class="muted">Create worldwide business pages, menus/services, featured people, ads, and QR codes</p>
+        <p class="muted">Create worldwide business pages, menus/services, featured people, ads, and branded QR codes</p>
       </div>
       <span class="badge" id="auth-status">Signed out</span>
     </div>
@@ -392,23 +482,65 @@ button.danger {
       <div class="topbar">
         <div>
           <span class="step-tag">Step 04</span>
-          <h2>30-Minute Launch Package, Ad &amp; QR</h2>
+          <h2>30-Minute Launch Package, Ad &amp; Custom QR</h2>
         </div>
         <span class="badge" id="launch-timer">30:00 Ready Window</span>
       </div>
-      <p class="section-sub">Ready-to-share advertisement text, public website link, and QR code for menu and details.</p>
+      <p class="section-sub">Customize colors, center badge, and scan callout, then download the branded QR card as PNG.</p>
 
       <div class="ad-card" id="ad-preview-text">Enter business details to preview your advertisement, website link, and QR code.</div>
 
-      <div class="qr-wrap">
-        <div class="qr-frame">
-          <img id="qr-img" src="" alt="Business QR Code" width="184" height="184" />
+      <div class="qr-customizer-grid">
+        <div class="full">
+          <label for="qr-theme">QR Brand Theme Preset</label>
+          <select id="qr-theme">
+            <option value="saffron-dark">Saffron &amp; Obsidian (Signature Dark)</option>
+            <option value="royal-purple">Royal Purple &amp; Gold</option>
+            <option value="navy-gold">Executive Navy &amp; Champagne</option>
+            <option value="emerald-slate">Emerald Slate &amp; Mint</option>
+            <option value="classic-light">Crisp White &amp; Jet Black (Print Safe)</option>
+            <option value="custom">Custom Colors</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="qr-fg-color">QR Pattern Color</label>
+          <input id="qr-fg-color" type="color" value="#121218" />
+        </div>
+
+        <div>
+          <label for="qr-accent-color">Card Accent &amp; Border Color</label>
+          <input id="qr-accent-color" type="color" value="#ff7a1a" />
+        </div>
+
+        <div>
+          <label for="qr-badge-text">Center Badge Text (up to 4 chars)</label>
+          <input id="qr-badge-text" type="text" maxlength="4" placeholder="Auto initials" />
+        </div>
+
+        <div>
+          <label for="qr-cta-text">Bottom Scan Callout</label>
+          <input id="qr-cta-text" type="text" maxlength="34" value="SCAN FOR MENU & DETAILS" />
+        </div>
+      </div>
+
+      <div class="qr-stage">
+        <div class="qr-poster" id="qr-poster">
+          <div class="qr-poster-tag" id="qr-poster-tag">OFFICIAL DIGITAL PASS</div>
+          <div class="qr-poster-title" id="qr-poster-title">Your Business</div>
+          <div class="qr-poster-sub" id="qr-poster-sub">Tap or scan camera to open</div>
+          <div class="qr-code-box" id="qr-code-box">
+            <img id="qr-img" crossorigin="anonymous" src="" alt="Custom Business QR Code" width="196" height="196" />
+            <div class="qr-center-badge" id="qr-center-badge">YB</div>
+          </div>
+          <div class="qr-poster-cta" id="qr-poster-cta">SCAN FOR MENU &amp; DETAILS</div>
         </div>
       </div>
 
       <div class="link-box" id="pkg-link-text"></div>
 
       <div class="btn-row">
+        <button type="button" id="download-qr-btn" class="accent-purple">Download Branded QR (PNG)</button>
         <button type="button" id="start-30m-btn" class="accent-green">Start 30-Min Timer</button>
         <button type="button" id="copy-pkg-btn" class="accent-gold">Copy Ad + Link</button>
       </div>
@@ -490,8 +622,23 @@ const personMsg = document.getElementById("person-msg");
 
 const launchTimerEl = document.getElementById("launch-timer");
 const adPreviewEl = document.getElementById("ad-preview-text");
+const qrThemeSelect = document.getElementById("qr-theme");
+const qrFgColorInput = document.getElementById("qr-fg-color");
+const qrAccentColorInput = document.getElementById("qr-accent-color");
+const qrBadgeTextInput = document.getElementById("qr-badge-text");
+const qrCtaTextInput = document.getElementById("qr-cta-text");
+
+const qrPosterEl = document.getElementById("qr-poster");
+const qrPosterTagEl = document.getElementById("qr-poster-tag");
+const qrPosterTitleEl = document.getElementById("qr-poster-title");
+const qrPosterSubEl = document.getElementById("qr-poster-sub");
+const qrCodeBoxEl = document.getElementById("qr-code-box");
 const qrImgEl = document.getElementById("qr-img");
+const qrCenterBadgeEl = document.getElementById("qr-center-badge");
+const qrPosterCtaEl = document.getElementById("qr-poster-cta");
+
 const pkgLinkEl = document.getElementById("pkg-link-text");
+const downloadQrBtn = document.getElementById("download-qr-btn");
 const start30mBtn = document.getElementById("start-30m-btn");
 const copyPkgBtn = document.getElementById("copy-pkg-btn");
 const pkgMsg = document.getElementById("pkg-msg");
@@ -500,6 +647,64 @@ const adminItemsList = document.getElementById("admin-items-list");
 const adminPeopleList = document.getElementById("admin-people-list");
 
 let timerInterval = null;
+
+const QR_THEMES = {
+  "saffron-dark": {
+    cardBg: "#121218",
+    titleColor: "#f7f7fb",
+    subColor: "#a1a1b5",
+    qrFg: "#121218",
+    qrBg: "#ffffff",
+    accent: "#ff7a1a",
+    ctaColor: "#39ff14",
+    badgeBg: "#09090d",
+    badgeText: "#facc15"
+  },
+  "royal-purple": {
+    cardBg: "#141024",
+    titleColor: "#faf5ff",
+    subColor: "#c4b5fd",
+    qrFg: "#2e1065",
+    qrBg: "#ffffff",
+    accent: "#a855f7",
+    ctaColor: "#facc15",
+    badgeBg: "#1e1b4b",
+    badgeText: "#facc15"
+  },
+  "navy-gold": {
+    cardBg: "#0b1324",
+    titleColor: "#f8fafc",
+    subColor: "#94a3b8",
+    qrFg: "#0f172a",
+    qrBg: "#fffbeb",
+    accent: "#eab308",
+    ctaColor: "#fde047",
+    badgeBg: "#0f172a",
+    badgeText: "#fde047"
+  },
+  "emerald-slate": {
+    cardBg: "#0c1715",
+    titleColor: "#f0fdf4",
+    subColor: "#9ca3af",
+    qrFg: "#064e3b",
+    qrBg: "#ffffff",
+    accent: "#10b981",
+    ctaColor: "#34d399",
+    badgeBg: "#052e16",
+    badgeText: "#6ee7b7"
+  },
+  "classic-light": {
+    cardBg: "#ffffff",
+    titleColor: "#09090d",
+    subColor: "#52525b",
+    qrFg: "#09090d",
+    qrBg: "#ffffff",
+    accent: "#09090d",
+    ctaColor: "#09090d",
+    badgeBg: "#09090d",
+    badgeText: "#ffffff"
+  }
+};
 
 function sanitizeSlug(raw) {
   return (raw || "")
@@ -532,6 +737,46 @@ function getBusinessType() {
     "Business";
 }
 
+function getInitials(name, slug) {
+  const manual = qrBadgeTextInput && qrBadgeTextInput.value ? qrBadgeTextInput.value.trim().toUpperCase() : "";
+  if (manual) return manual.slice(0, 4);
+  const source = (name || slug || "BIZ").trim();
+  const parts = source.split(/[\s-]+/).filter(Boolean);
+  if (parts.length >= 2) {
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+  return source.slice(0, 2).toUpperCase();
+}
+
+function getActiveQrStyle() {
+  const presetKey = qrThemeSelect ? qrThemeSelect.value : "saffron-dark";
+  const base = QR_THEMES[presetKey] || QR_THEMES["saffron-dark"];
+  if (presetKey === "custom") {
+    const fg = qrFgColorInput ? qrFgColorInput.value : "#121218";
+    const acc = qrAccentColorInput ? qrAccentColorInput.value : "#ff7a1a";
+    return {
+      cardBg: "#121218",
+      titleColor: "#f7f7fb",
+      subColor: "#a1a1b5",
+      qrFg: fg,
+      qrBg: "#ffffff",
+      accent: acc,
+      ctaColor: acc,
+      badgeBg: "#09090d",
+      badgeText: "#ffffff"
+    };
+  }
+  return base;
+}
+
+function applyThemeInputsFromPreset() {
+  const presetKey = qrThemeSelect ? qrThemeSelect.value : "saffron-dark";
+  const preset = QR_THEMES[presetKey];
+  if (!preset) return;
+  if (qrFgColorInput) qrFgColorInput.value = preset.qrFg;
+  if (qrAccentColorInput) qrAccentColorInput.value = preset.accent;
+}
+
 function buildAdSummary(slug) {
   const bizName = (nameInput && nameInput.value ? nameInput.value.trim() : "") || slug || "Your Business";
   const loc = locInput && locInput.value ? locInput.value.trim() : "";
@@ -545,6 +790,13 @@ function buildAdSummary(slug) {
 function updateShareLink(rawSlug) {
   const slug = sanitizeSlug(rawSlug);
   const url = getVenueUrl(slug);
+  const bizName = (nameInput && nameInput.value ? nameInput.value.trim() : "") || slug || "Your Business";
+  const loc = locInput && locInput.value ? locInput.value.trim() : "";
+  const bizType = getBusinessType();
+  const style = getActiveQrStyle();
+  const initials = getInitials(bizName, slug);
+  const ctaText = (qrCtaTextInput && qrCtaTextInput.value ? qrCtaTextInput.value.trim() : "") || "SCAN FOR MENU & DETAILS";
+
   if (qrUrlEl) {
     if (slug) {
       qrUrlEl.textContent = `Website Link: ${url}`;
@@ -556,8 +808,42 @@ function updateShareLink(rawSlug) {
   }
   if (pkgLinkEl) pkgLinkEl.textContent = url;
   if (adPreviewEl) adPreviewEl.textContent = buildAdSummary(slug);
+
+  if (qrPosterEl) {
+    qrPosterEl.style.background = style.cardBg;
+    qrPosterEl.style.borderColor = style.accent;
+  }
+  if (qrPosterTagEl) {
+    qrPosterTagEl.textContent = bizType.toUpperCase();
+    qrPosterTagEl.style.color = style.accent;
+  }
+  if (qrPosterTitleEl) {
+    qrPosterTitleEl.textContent = bizName;
+    qrPosterTitleEl.style.color = style.titleColor;
+  }
+  if (qrPosterSubEl) {
+    qrPosterSubEl.textContent = loc ? `${loc} | Instant Access` : "Scan camera to open page";
+    qrPosterSubEl.style.color = style.subColor;
+  }
+  if (qrCodeBoxEl) {
+    qrCodeBoxEl.style.background = style.qrBg;
+    qrCodeBoxEl.style.borderColor = style.accent;
+  }
+  if (qrCenterBadgeEl) {
+    qrCenterBadgeEl.textContent = initials;
+    qrCenterBadgeEl.style.background = style.badgeBg;
+    qrCenterBadgeEl.style.color = style.badgeText;
+    qrCenterBadgeEl.style.borderColor = style.accent;
+  }
+  if (qrPosterCtaEl) {
+    qrPosterCtaEl.textContent = ctaText.toUpperCase();
+    qrPosterCtaEl.style.color = style.ctaColor;
+  }
+
+  const fgHex = style.qrFg.replace("#", "");
+  const bgHex = style.qrBg.replace("#", "");
   if (qrImgEl) {
-    qrImgEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=12&data=${encodeURIComponent(url)}`;
+    qrImgEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=420x420&ecc=H&margin=10&color=${fgHex}&bgcolor=${bgHex}&data=${encodeURIComponent(url)}`;
   }
 }
 
@@ -568,7 +854,28 @@ function cleanSlug() {
   return s;
 }
 
-[slugInput, nameInput, locInput, typeSelect, customTypeInput, currencyInput, descInput, websiteInput, qrTargetModeSelect].forEach((el) => {
+if (qrThemeSelect) {
+  qrThemeSelect.addEventListener("change", () => {
+    applyThemeInputsFromPreset();
+    updateShareLink(slugInput ? slugInput.value : "");
+  });
+}
+
+if (qrFgColorInput) {
+  qrFgColorInput.addEventListener("input", () => {
+    if (qrThemeSelect) qrThemeSelect.value = "custom";
+    updateShareLink(slugInput ? slugInput.value : "");
+  });
+}
+
+if (qrAccentColorInput) {
+  qrAccentColorInput.addEventListener("input", () => {
+    if (qrThemeSelect) qrThemeSelect.value = "custom";
+    updateShareLink(slugInput ? slugInput.value : "");
+  });
+}
+
+[slugInput, nameInput, locInput, typeSelect, customTypeInput, currencyInput, descInput, websiteInput, qrTargetModeSelect, qrBadgeTextInput, qrCtaTextInput].forEach((el) => {
   if (!el) return;
   el.addEventListener("input", () => updateShareLink(slugInput ? slugInput.value : ""));
   el.addEventListener("change", () => updateShareLink(slugInput ? slugInput.value : ""));
@@ -635,6 +942,11 @@ if (saveVenueBtn) {
         description: descInput ? descInput.value.trim() : "",
         website: normalizeCustomUrl(websiteInput ? websiteInput.value : ""),
         qrTargetMode: qrTargetModeSelect ? qrTargetModeSelect.value : "showcase",
+        qrTheme: qrThemeSelect ? qrThemeSelect.value : "saffron-dark",
+        qrFgColor: qrFgColorInput ? qrFgColorInput.value : "#121218",
+        qrAccentColor: qrAccentColorInput ? qrAccentColorInput.value : "#ff7a1a",
+        qrBadgeText: qrBadgeTextInput ? qrBadgeTextInput.value.trim() : "",
+        qrCtaText: qrCtaTextInput ? qrCtaTextInput.value.trim() : "SCAN FOR MENU & DETAILS",
         adSummary: buildAdSummary(slug),
         updatedAt: serverTimestamp()
       }, { merge: true });
@@ -671,6 +983,11 @@ if (loadItemsBtn) {
         if (data.description && descInput) descInput.value = data.description;
         if (websiteInput) websiteInput.value = data.website || "";
         if (qrTargetModeSelect) qrTargetModeSelect.value = data.qrTargetMode || "showcase";
+        if (qrThemeSelect && data.qrTheme) qrThemeSelect.value = data.qrTheme;
+        if (qrFgColorInput && data.qrFgColor) qrFgColorInput.value = data.qrFgColor;
+        if (qrAccentColorInput && data.qrAccentColor) qrAccentColorInput.value = data.qrAccentColor;
+        if (qrBadgeTextInput) qrBadgeTextInput.value = data.qrBadgeText || "";
+        if (qrCtaTextInput && data.qrCtaText) qrCtaTextInput.value = data.qrCtaText;
         if (data.businessType && typeSelect && customTypeInput) {
           const hasOption = Array.from(typeSelect.options).some((o) => o.value === data.businessType);
           if (hasOption) {
@@ -773,6 +1090,101 @@ if (personForm) {
         personMsg.textContent = err.message;
       }
     }
+  });
+}
+
+if (downloadQrBtn) {
+  downloadQrBtn.addEventListener("click", () => {
+    const slug = sanitizeSlug(slugInput ? slugInput.value : "") || "business";
+    const bizName = (nameInput && nameInput.value ? nameInput.value.trim() : "") || slug;
+    const loc = locInput && locInput.value ? locInput.value.trim() : "";
+    const bizType = getBusinessType().toUpperCase();
+    const style = getActiveQrStyle();
+    const initials = getInitials(bizName, slug);
+    const ctaText = ((qrCtaTextInput && qrCtaTextInput.value ? qrCtaTextInput.value.trim() : "") || "SCAN FOR MENU & DETAILS").toUpperCase();
+
+    if (!qrImgEl || !qrImgEl.complete || !qrImgEl.naturalWidth) {
+      if (pkgMsg) pkgMsg.textContent = "QR image is still loading. Try again in a moment.";
+      return;
+    }
+
+    try {
+      const canvas = document.createElement("canvas");
+      const w = 680;
+      const h = 860;
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+
+      // Card background + rounded border
+      ctx.fillStyle = style.cardBg;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = style.accent;
+      ctx.lineWidth = 10;
+      ctx.strokeRect(18, 18, w - 36, h - 36);
+
+      // Top tag
+      ctx.fillStyle = style.accent;
+      ctx.font = "bold 22px system-ui, -apple-system, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(bizType.slice(0, 32), w / 2, 86);
+
+      // Business name
+      ctx.fillStyle = style.titleColor;
+      ctx.font = "800 40px system-ui, -apple-system, sans-serif";
+      ctx.fillText(bizName.slice(0, 26), w / 2, 140);
+
+      // Location subtitle
+      ctx.fillStyle = style.subColor;
+      ctx.font = "500 23px system-ui, -apple-system, sans-serif";
+      ctx.fillText((loc ? `${loc} | Instant Access` : "Point camera to scan").slice(0, 38), w / 2, 180);
+
+      // QR frame
+      const qrSize = 430;
+      const qrX = (w - qrSize) / 2;
+      const qrY = 225;
+      const pad = 22;
+
+      ctx.fillStyle = style.qrBg;
+      ctx.fillRect(qrX - pad, qrY - pad, qrSize + pad * 2, qrSize + pad * 2);
+      ctx.strokeStyle = style.accent;
+      ctx.lineWidth = 6;
+      ctx.strokeRect(qrX - pad, qrY - pad, qrSize + pad * 2, qrSize + pad * 2);
+
+      ctx.drawImage(qrImgEl, qrX, qrY, qrSize, qrSize);
+
+      // Center badge
+      const badgeW = 94;
+      const badgeH = 94;
+      const bx = w / 2 - badgeW / 2;
+      const by = qrY + qrSize / 2 - badgeH / 2;
+      ctx.fillStyle = style.badgeBg;
+      ctx.fillRect(bx, by, badgeW, badgeH);
+      ctx.strokeStyle = style.accent;
+      ctx.lineWidth = 5;
+      ctx.strokeRect(bx, by, badgeW, badgeH);
+
+      ctx.fillStyle = style.badgeText;
+      ctx.font = "800 28px system-ui, -apple-system, sans-serif";
+      ctx.textBaseline = "middle";
+      ctx.fillText(initials, w / 2, by + badgeH / 2);
+
+      // Bottom CTA
+      ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = style.ctaColor;
+      ctx.font = "800 24px system-ui, -apple-system, sans-serif";
+      ctx.fillText(ctaText.slice(0, 34), w / 2, 765);
+
+      const link = document.createElement("a");
+      link.download = `${slug}-custom-qr.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      if (pkgMsg) pkgMsg.textContent = `Downloaded ${slug}-custom-qr.png.`;
+    } catch (_) {
+      if (pkgMsg) pkgMsg.textContent = "Long-press the QR card above to save image on mobile.";
+    }
+    setTimeout(() => { if (pkgMsg) pkgMsg.textContent = ""; }, 3000);
   });
 }
 
