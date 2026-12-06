@@ -326,6 +326,15 @@ button.danger {
       <label for="venue-desc">Short Description / Ad Pitch</label>
       <textarea id="venue-desc" rows="2" placeholder="What the business offers and the main promotional message"></textarea>
 
+      <label for="biz-website">Customer Custom Website URL (optional)</label>
+      <input id="biz-website" type="url" placeholder="e.g. https://namastepattaya.com" />
+
+      <label for="qr-target-mode">QR Code &amp; Share Link Destination</label>
+      <select id="qr-target-mode">
+        <option value="showcase">Built-in Business Showcase Page (/venue.html)</option>
+        <option value="custom">Customer Custom Website URL (if provided)</option>
+      </select>
+
       <div class="btn-row">
         <button type="button" id="save-venue-btn">Save Business</button>
         <button type="button" class="secondary" id="load-items-btn">Load Business Data</button>
@@ -459,6 +468,8 @@ const typeSelect = document.getElementById("biz-type");
 const customTypeInput = document.getElementById("biz-custom-type");
 const currencyInput = document.getElementById("biz-currency");
 const descInput = document.getElementById("venue-desc");
+const websiteInput = document.getElementById("biz-website");
+const qrTargetModeSelect = document.getElementById("qr-target-mode");
 const saveVenueBtn = document.getElementById("save-venue-btn");
 const loadItemsBtn = document.getElementById("load-items-btn");
 const venueMsg = document.getElementById("venue-msg");
@@ -499,8 +510,19 @@ function sanitizeSlug(raw) {
     .replace(/^-|-$/g, "");
 }
 
+function normalizeCustomUrl(raw) {
+  const val = (raw || "").trim();
+  if (!val) return "";
+  return /^https?:\/\//i.test(val) ? val : `https://${val}`;
+}
+
 function getVenueUrl(slug) {
   const clean = slug || "your-business";
+  const mode = qrTargetModeSelect ? qrTargetModeSelect.value : "showcase";
+  const customUrl = normalizeCustomUrl(websiteInput ? websiteInput.value : "");
+  if (mode === "custom" && customUrl) {
+    return customUrl;
+  }
   return `${window.location.origin}/venue.html?venue=${encodeURIComponent(clean)}`;
 }
 
@@ -546,7 +568,7 @@ function cleanSlug() {
   return s;
 }
 
-[slugInput, nameInput, locInput, typeSelect, customTypeInput, currencyInput, descInput].forEach((el) => {
+[slugInput, nameInput, locInput, typeSelect, customTypeInput, currencyInput, descInput, websiteInput, qrTargetModeSelect].forEach((el) => {
   if (!el) return;
   el.addEventListener("input", () => updateShareLink(slugInput ? slugInput.value : ""));
   el.addEventListener("change", () => updateShareLink(slugInput ? slugInput.value : ""));
@@ -611,6 +633,8 @@ if (saveVenueBtn) {
         businessType: bizType,
         currency: currencyInput ? currencyInput.value.trim() : "",
         description: descInput ? descInput.value.trim() : "",
+        website: normalizeCustomUrl(websiteInput ? websiteInput.value : ""),
+        qrTargetMode: qrTargetModeSelect ? qrTargetModeSelect.value : "showcase",
         adSummary: buildAdSummary(slug),
         updatedAt: serverTimestamp()
       }, { merge: true });
@@ -645,6 +669,8 @@ if (loadItemsBtn) {
         if (data.location && locInput) locInput.value = data.location;
         if (data.currency && currencyInput) currencyInput.value = data.currency;
         if (data.description && descInput) descInput.value = data.description;
+        if (websiteInput) websiteInput.value = data.website || "";
+        if (qrTargetModeSelect) qrTargetModeSelect.value = data.qrTargetMode || "showcase";
         if (data.businessType && typeSelect && customTypeInput) {
           const hasOption = Array.from(typeSelect.options).some((o) => o.value === data.businessType);
           if (hasOption) {
