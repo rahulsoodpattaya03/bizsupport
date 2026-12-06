@@ -157,6 +157,9 @@ h2 {
     <h1 id="biz-title">Loading Business</h1>
     <div class="meta-row" id="biz-meta"></div>
     <p class="desc" id="biz-desc">Loading details...</p>
+    <div id="biz-website-wrap" style="margin-top:14px;display:none;">
+      <a id="biz-website-link" href="#" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#ff7a1a;color:#09090d;font-weight:700;font-size:13px;padding:9px 14px;border-radius:10px;text-decoration:none;">Visit Official Website</a>
+    </div>
   </div>
 
   <div class="section" id="ad-section" style="display:none;">
@@ -191,6 +194,8 @@ const slug = (params.get("venue") || "").trim().toLowerCase();
 const titleEl = document.getElementById("biz-title");
 const metaEl = document.getElementById("biz-meta");
 const descEl = document.getElementById("biz-desc");
+const websiteWrapEl = document.getElementById("biz-website-wrap");
+const websiteLinkEl = document.getElementById("biz-website-link");
 const adSectionEl = document.getElementById("ad-section");
 const adEl = document.getElementById("biz-ad");
 const itemsGridEl = document.getElementById("items-grid");
@@ -248,6 +253,12 @@ async function loadPage() {
       if (v.location) pills.push(`<span class="pill">${escapeHtml(v.location)}</span>`);
       if (v.currency) pills.push(`<span class="pill green">${escapeHtml(v.currency)}</span>`);
       metaEl.innerHTML = pills.join("");
+
+      if (v.website && websiteWrapEl && websiteLinkEl) {
+        const cleanSite = /^https?:\/\//i.test(v.website.trim()) ? v.website.trim() : `https://${v.website.trim()}`;
+        websiteLinkEl.href = cleanSite;
+        websiteWrapEl.style.display = "block";
+      }
 
       if (v.adSummary) {
         adEl.textContent = v.adSummary;
