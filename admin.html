@@ -277,15 +277,30 @@ button.danger {
   margin: 18px 0 12px;
 }
 .qr-poster {
+  position: relative;
+  overflow: hidden;
   width: 100%;
-  max-width: 310px;
-  border-radius: 20px;
-  padding: 20px 18px 18px;
+  max-width: 340px;
+  border-radius: 24px;
+  padding: 22px 18px 20px;
   text-align: center;
   background: #121218;
   border: 2px solid #ff7a1a;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
-  transition: all 0.2s ease;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+  transition: all 0.25s ease;
+}
+.qr-poster::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  background: radial-gradient(circle at 50% 45%, currentColor 0%, transparent 70%);
+  z-index: 0;
+}
+.qr-poster > * {
+  position: relative;
+  z-index: 1;
 }
 .qr-poster-tag {
   font-size: 10px;
@@ -369,6 +384,107 @@ button.danger {
 .qr-poster.shape-sharp-pro .qr-code-box img {
   border-radius: 2px;
 }
+.qr-art-ribbon {
+  display: none;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  opacity: 0.92;
+}
+.qr-poster.has-art-ribbon .qr-art-ribbon {
+  display: flex;
+}
+.qr-poster.shape-paw {
+  background: linear-gradient(180deg, #ffb35c 0%, #f59e0b 55%, #ea8a12 100%) !important;
+  border-color: #9a3412 !important;
+  box-shadow: inset 0 2px 6px rgba(255,255,255,0.45), 0 16px 32px rgba(124,45,18,0.35);
+}
+.qr-poster.shape-paw .qr-code-box {
+  border-radius: 42% 42% 54% 54% / 38% 38% 58% 58%;
+  padding: 22px;
+  box-shadow: inset 0 3px 10px rgba(69,26,3,0.22), 0 10px 22px rgba(69,26,3,0.28);
+}
+.qr-poster.shape-butterfly {
+  background: radial-gradient(circle at 50% 35%, #f5d0fe 0%, #c084fc 48%, #581c87 100%) !important;
+  border-color: #f3e8ff !important;
+  box-shadow: 0 16px 36px rgba(88,28,135,0.45);
+}
+.qr-poster.shape-butterfly .qr-code-box {
+  border-radius: 58% 58% 42% 42% / 44% 44% 58% 58%;
+  padding: 20px;
+  box-shadow: 0 0 0 5px rgba(250,204,21,0.55), 0 12px 26px rgba(0,0,0,0.35);
+}
+.qr-poster.shape-coffee-cup {
+  background: linear-gradient(180deg, #ede0d4 0%, #d8c3a5 48%, #b08968 100%) !important;
+  border-color: #7f5539 !important;
+}
+.qr-poster.shape-coffee-cup .qr-code-box {
+  border-radius: 16px 16px 48px 48px;
+  padding: 18px;
+  box-shadow: inset 0 -6px 14px rgba(127,85,57,0.25), 0 10px 22px rgba(43,29,20,0.35);
+}
+.qr-poster.shape-leaf {
+  background: radial-gradient(circle at 50% 45%, #4ade80 0%, #15803d 65%, #052e16 100%) !important;
+  border-color: #86efac !important;
+}
+.qr-poster.shape-leaf .qr-code-box {
+  border-radius: 82% 8% 82% 18% / 82% 18% 82% 8%;
+  padding: 20px;
+  box-shadow: 0 10px 24px rgba(5,46,22,0.45);
+}
+.qr-poster.shape-diamond {
+  background: radial-gradient(circle at 50% 45%, #7e22ce 0%, #3b0764 60%, #140524 100%) !important;
+  border-color: #facc15 !important;
+}
+.qr-poster.shape-diamond .qr-code-box {
+  border-radius: 26px;
+  transform: rotate(45deg) scale(0.74);
+  margin: 22px auto;
+  box-shadow: 0 0 0 5px rgba(250,204,21,0.65), 0 14px 28px rgba(0,0,0,0.55);
+}
+.qr-poster.shape-diamond .qr-code-box img,
+.qr-poster.shape-diamond .qr-center-badge {
+  transform: rotate(-45deg);
+}
+.qr-poster.shape-hexagon {
+  background: radial-gradient(circle at 50% 45%, #0e7490 0%, #083344 65%, #04131c 100%) !important;
+  border-color: #22d3ee !important;
+}
+.qr-poster.shape-hexagon .qr-code-box {
+  clip-path: polygon(25% 5%, 75% 5%, 98% 50%, 75% 95%, 25% 95%, 2% 50%);
+  border-radius: 0;
+  padding: 24px;
+}
+.qr-poster.shape-heart {
+  background: radial-gradient(circle at 50% 40%, #fbcfe8 0%, #f472b6 55%, #9d174d 100%) !important;
+  border-color: #fce7f3 !important;
+}
+.qr-poster.shape-heart .qr-code-box {
+  border-radius: 50% 50% 18% 18% / 46% 46% 54% 54%;
+  padding: 20px;
+  box-shadow: 0 12px 26px rgba(136,19,55,0.35);
+}
+.qr-poster.shape-star {
+  background: radial-gradient(circle at 50% 45%, #27272a 0%, #09090b 80%) !important;
+  border-color: #facc15 !important;
+}
+.qr-poster.shape-star .qr-code-box {
+  clip-path: polygon(50% 2%, 63% 34%, 98% 36%, 71% 59%, 80% 94%, 50% 74%, 20% 94%, 29% 59%, 2% 36%, 37% 34%);
+  border-radius: 0;
+  padding: 26px;
+}
+.qr-poster.shape-minimal-brand {
+  background: #f3f4f6 !important;
+  border-color: #d1d5db !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+.qr-poster.shape-minimal-brand .qr-code-box {
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
 .qr-center-badge.badge-circle {
   border-radius: 999px;
 }
@@ -379,6 +495,22 @@ button.danger {
 .qr-center-badge.badge-diamond span {
   transform: rotate(-45deg);
   display: inline-block;
+}
+.qr-poster.dot-soft-dots .qr-code-box {
+  background: linear-gradient(145deg, #ffffff, #f3f4f6);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.08), 0 8px 20px rgba(0, 0, 0, 0.14);
+}
+.qr-poster.dot-luxury-emboss .qr-code-box {
+  background: linear-gradient(135deg, #fef3c7, #fde68a 45%, #d97706 100%);
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.75), 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+.qr-poster.dot-neon-glow .qr-code-box {
+  box-shadow: 0 0 22px rgba(57, 255, 20, 0.35), inset 0 0 10px rgba(57, 255, 20, 0.25);
+}
+.qr-poster.dot-soft-dots .qr-code-box img,
+.qr-poster.dot-luxury-emboss .qr-code-box img,
+.qr-poster.dot-neon-glow .qr-code-box img {
+  filter: contrast(1.08);
 }
 .sub-heading {
   font-size: 13px;
@@ -551,6 +683,15 @@ button.danger {
             <option value="navy-gold">Executive Navy &amp; Champagne</option>
             <option value="emerald-slate">Emerald Slate &amp; Mint</option>
             <option value="classic-light">Crisp White &amp; Jet Black (Print Safe)</option>
+            <option value="pet-apricot">Pet Shop Apricot &amp; Cocoa</option>
+            <option value="boutique-rose">Boutique Lavender &amp; Gold</option>
+            <option value="espresso-cream">Espresso Latte &amp; Gold Bean</option>
+            <option value="organic-forest">Organic Forest Leaf &amp; Moss</option>
+            <option value="diamond-amethyst">Diamond Amethyst &amp; Gold</option>
+            <option value="cyber-hexagon">Cyber Cyan Hexagon &amp; Blue</option>
+            <option value="romantic-blush">Romantic Rose Pink &amp; Ruby</option>
+            <option value="starlight-noir">Starlight Obsidian &amp; Gold</option>
+            <option value="minimal-studio">Minimal Brand Studio White</option>
             <option value="custom">Custom Colors</option>
           </select>
         </div>
@@ -585,8 +726,17 @@ button.danger {
           <label for="qr-shape">QR Frame &amp; Card Shape</label>
           <select id="qr-shape">
             <option value="rounded">Rounded Card &amp; Soft Corners</option>
-            <option value="circle-frame">Circular QR Window &amp; Pill Card</option>
-            <option value="sharp-pro">Sharp Geometric Pro Card</option>
+            <option value="circle-frame">Style 4 - Circular QR Window</option>
+            <option value="sharp-pro">Style 2 - Sharp Luxury Frame</option>
+            <option value="paw">Paw QR - Pet Shop</option>
+            <option value="butterfly">Butterfly QR - Boutique</option>
+            <option value="coffee-cup">Coffee Cup QR</option>
+            <option value="leaf">Leaf QR - Organic</option>
+            <option value="diamond">Diamond QR - Luxe</option>
+            <option value="hexagon">Hexagon QR - Cyber</option>
+            <option value="heart">Heart Shape QR</option>
+            <option value="star">Star Shape QR</option>
+            <option value="minimal-brand">Style 8 - Minimal Brand QR</option>
           </select>
         </div>
 
@@ -594,8 +744,30 @@ button.danger {
           <label for="qr-badge-shape">Center Badge Shape</label>
           <select id="qr-badge-shape">
             <option value="rounded">Rounded Square</option>
-            <option value="circle">Circle</option>
-            <option value="diamond">Diamond</option>
+            <option value="circle">Circle (Style 4 / Style 6)</option>
+            <option value="diamond">Diamond (Style 2)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="qr-dot-style">QR Module / Dot Look</label>
+          <select id="qr-dot-style">
+            <option value="classic">Classic Matrix (Fastest Scan)</option>
+            <option value="soft-dots">Style 1 / 4 - 3D Soft Dots</option>
+            <option value="luxury-emboss">Style 2 / 6 - 3D Embossed Blocks</option>
+            <option value="neon-glow">Style 3 - Neon Cyber Glow</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="qr-center-icon">Center Emblem (Optional)</label>
+          <select id="qr-center-icon">
+            <option value="text">Badge Text / Initials</option>
+            <option value="coffee">Cafe / Brew Emblem</option>
+            <option value="diamond">Luxury Diamond Emblem</option>
+            <option value="bolt">Neon Bolt Emblem</option>
+            <option value="leaf">Organic Leaf Emblem</option>
+            <option value="plane">Travel / Flight Emblem</option>
           </select>
         </div>
       </div>
@@ -610,6 +782,7 @@ button.danger {
             <div class="qr-center-badge" id="qr-center-badge"><span id="qr-center-badge-text">YB</span></div>
           </div>
           <div class="qr-poster-cta" id="qr-poster-cta">SCAN FOR MENU &amp; DETAILS</div>
+          <div class="qr-art-ribbon" id="qr-art-ribbon"></div>
         </div>
       </div>
 
@@ -707,6 +880,8 @@ const qrBadgeTextInput = document.getElementById("qr-badge-text");
 const qrCtaTextInput = document.getElementById("qr-cta-text");
 const qrShapeSelect = document.getElementById("qr-shape");
 const qrBadgeShapeSelect = document.getElementById("qr-badge-shape");
+const qrDotStyleSelect = document.getElementById("qr-dot-style");
+const qrCenterIconSelect = document.getElementById("qr-center-icon");
 
 const qrPosterEl = document.getElementById("qr-poster");
 const qrPosterTagEl = document.getElementById("qr-poster-tag");
@@ -784,6 +959,105 @@ const QR_THEMES = {
     ctaColor: "#09090d",
     badgeBg: "#09090d",
     badgeText: "#ffffff"
+  },
+  "pet-apricot": {
+    cardBg: "#f59e0b",
+    titleColor: "#1f1309",
+    subColor: "#451a03",
+    qrFg: "#451a03",
+    qrBg: "#fff7ed",
+    accent: "#7c2d12",
+    ctaColor: "#1f1309",
+    badgeBg: "#451a03",
+    badgeText: "#fde68a"
+  },
+  "boutique-rose": {
+    cardBg: "#2e1a47",
+    titleColor: "#fdf4ff",
+    subColor: "#f3e8ff",
+    qrFg: "#3b0764",
+    qrBg: "#fdf4ff",
+    accent: "#e879f9",
+    ctaColor: "#fde047",
+    badgeBg: "#1e1b4b",
+    badgeText: "#fde047"
+  },
+  "espresso-cream": {
+    cardBg: "#2b1d14",
+    titleColor: "#fef3c7",
+    subColor: "#d6c7b2",
+    qrFg: "#1c120c",
+    qrBg: "#f5ebe0",
+    accent: "#d97706",
+    ctaColor: "#fcd34d",
+    badgeBg: "#1c120c",
+    badgeText: "#fbbf24"
+  },
+  "organic-forest": {
+    cardBg: "#14331d",
+    titleColor: "#f0fdf4",
+    subColor: "#bbf7d0",
+    qrFg: "#052e16",
+    qrBg: "#f0fdf4",
+    accent: "#22c55e",
+    ctaColor: "#86efac",
+    badgeBg: "#052e16",
+    badgeText: "#bbf7d0"
+  },
+  "diamond-amethyst": {
+    cardBg: "#1a0b2e",
+    titleColor: "#f3e8ff",
+    subColor: "#d8b4fe",
+    qrFg: "#2e1065",
+    qrBg: "#faf5ff",
+    accent: "#c084fc",
+    ctaColor: "#facc15",
+    badgeBg: "#1e1b4b",
+    badgeText: "#facc15"
+  },
+  "cyber-hexagon": {
+    cardBg: "#07131f",
+    titleColor: "#ecfeff",
+    subColor: "#67e8f9",
+    qrFg: "#083344",
+    qrBg: "#ecfeff",
+    accent: "#06b6d4",
+    ctaColor: "#38bdf8",
+    badgeBg: "#042f2e",
+    badgeText: "#67e8f9"
+  },
+  "romantic-blush": {
+    cardBg: "#4c1328",
+    titleColor: "#fff1f2",
+    subColor: "#fecdd3",
+    qrFg: "#881337",
+    qrBg: "#fff1f2",
+    accent: "#fb7185",
+    ctaColor: "#fda4af",
+    badgeBg: "#4c0519",
+    badgeText: "#ffe4e6"
+  },
+  "starlight-noir": {
+    cardBg: "#0a0a0e",
+    titleColor: "#fef9c3",
+    subColor: "#d4d4d8",
+    qrFg: "#09090b",
+    qrBg: "#fefce8",
+    accent: "#eab308",
+    ctaColor: "#fde047",
+    badgeBg: "#18181b",
+    badgeText: "#facc15"
+  },
+  "minimal-studio": {
+    cardBg: "#f8fafc",
+    titleColor: "#0f172a",
+    subColor: "#475569",
+    qrFg: "#0f172a",
+    qrBg: "#ffffff",
+    accent: "#0f172a",
+    ctaColor: "#0f172a",
+    badgeBg: "#ffffff",
+    badgeText: "#0f172a"
   }
 };
 
@@ -924,9 +1198,35 @@ function updateShareLink(rawSlug) {
   const badgeShapeMode = qrBadgeShapeSelect ? qrBadgeShapeSelect.value : "rounded";
 
   if (qrPosterEl) {
-    qrPosterEl.classList.remove("shape-circle-frame", "shape-sharp-pro");
-    if (shapeMode === "circle-frame") qrPosterEl.classList.add("shape-circle-frame");
-    if (shapeMode === "sharp-pro") qrPosterEl.classList.add("shape-sharp-pro");
+    qrPosterEl.classList.remove(
+      "shape-circle-frame",
+      "shape-sharp-pro",
+      "shape-paw",
+      "shape-butterfly",
+      "shape-coffee-cup",
+      "shape-leaf",
+      "shape-diamond",
+      "shape-hexagon",
+      "shape-heart",
+      "shape-star",
+      "shape-minimal-brand"
+    );
+    const SHAPE_CLASS_MAP = {
+      "circle-frame": "shape-circle-frame",
+      "sharp-pro": "shape-sharp-pro",
+      "paw": "shape-paw",
+      "butterfly": "shape-butterfly",
+      "coffee-cup": "shape-coffee-cup",
+      "leaf": "shape-leaf",
+      "diamond": "shape-diamond",
+      "hexagon": "shape-hexagon",
+      "heart": "shape-heart",
+      "star": "shape-star",
+      "minimal-brand": "shape-minimal-brand"
+    };
+    if (SHAPE_CLASS_MAP[shapeMode]) {
+      qrPosterEl.classList.add(SHAPE_CLASS_MAP[shapeMode]);
+    }
   }
 
   if (qrCenterBadgeEl) {
@@ -937,12 +1237,51 @@ function updateShareLink(rawSlug) {
     qrCenterBadgeEl.style.color = style.badgeText;
     qrCenterBadgeEl.style.borderColor = style.accent;
   }
+  const dotStyleMode = qrDotStyleSelect ? qrDotStyleSelect.value : "classic";
+  const centerIconMode = qrCenterIconSelect ? qrCenterIconSelect.value : "text";
+  const EMBLEM_MAP = {
+    coffee: "☕",
+    diamond: "💎",
+    bolt: "⚡",
+    leaf: "🌿",
+    plane: "✈"
+  };
+
+  if (qrPosterEl) {
+    qrPosterEl.classList.remove("dot-soft-dots", "dot-luxury-emboss", "dot-neon-glow");
+    if (dotStyleMode === "soft-dots") qrPosterEl.classList.add("dot-soft-dots");
+    if (dotStyleMode === "luxury-emboss") qrPosterEl.classList.add("dot-luxury-emboss");
+    if (dotStyleMode === "neon-glow") qrPosterEl.classList.add("dot-neon-glow");
+  }
+
   if (qrCenterBadgeTextEl) {
-    qrCenterBadgeTextEl.textContent = initials;
+    qrCenterBadgeTextEl.textContent = EMBLEM_MAP[centerIconMode] || initials;
   }
   if (qrPosterCtaEl) {
     qrPosterCtaEl.textContent = ctaText.toUpperCase();
     qrPosterCtaEl.style.color = style.ctaColor;
+  }
+  const qrArtRibbonEl = document.getElementById("qr-art-ribbon");
+  const SHAPE_RIBBONS = {
+    "paw": "Treats • Grooming • Adoption • Vet Services • Pet Care",
+    "butterfly": "Luxury Design • Seamless & Fully Scannable • Boutique",
+    "coffee-cup": "Reimagine • Scan • Sip • Elevate",
+    "leaf": "Scannable • Eco-Friendly • 100% Organic",
+    "diamond": "Designed as Art • 3D • Scannable • Secure",
+    "hexagon": "Dynamic • Scannable • Premium • Next-Gen",
+    "heart": "Scan to Experience Connectivity • Stylish • Scannable",
+    "star": "Innovative • Luxury • 3D • Scannable",
+    "minimal-brand": "Rounded Dot • Dot Pattern • Thin Line • Soft Round"
+  };
+  if (qrArtRibbonEl && qrPosterEl) {
+    if (SHAPE_RIBBONS[shapeMode]) {
+      qrArtRibbonEl.textContent = SHAPE_RIBBONS[shapeMode];
+      qrArtRibbonEl.style.color = style.titleColor;
+      qrPosterEl.classList.add("has-art-ribbon");
+    } else {
+      qrArtRibbonEl.textContent = "";
+      qrPosterEl.classList.remove("has-art-ribbon");
+    }
   }
 
   const fgHex = style.qrFg.replace("#", "");
@@ -984,7 +1323,7 @@ if (qrAccentColorInput) {
   });
 }
 
-[slugInput, nameInput, locInput, typeSelect, customTypeInput, currencyInput, descInput, websiteInput, qrTargetModeSelect, qrBadgeTextInput, qrCtaTextInput, qrShapeSelect, qrBadgeShapeSelect].forEach((el) => {
+[slugInput, nameInput, locInput, typeSelect, customTypeInput, currencyInput, descInput, websiteInput, qrTargetModeSelect, qrBadgeTextInput, qrCtaTextInput, qrShapeSelect, qrBadgeShapeSelect, qrDotStyleSelect, qrCenterIconSelect].forEach((el) => {
   if (!el) return;
   el.addEventListener("input", () => updateShareLink(slugInput ? slugInput.value : ""));
   el.addEventListener("change", () => updateShareLink(slugInput ? slugInput.value : ""));
@@ -1058,6 +1397,8 @@ if (saveVenueBtn) {
         qrCtaText: qrCtaTextInput ? qrCtaTextInput.value.trim() : "SCAN FOR MENU & DETAILS",
         qrShape: qrShapeSelect ? qrShapeSelect.value : "rounded",
         qrBadgeShape: qrBadgeShapeSelect ? qrBadgeShapeSelect.value : "rounded",
+        qrDotStyle: qrDotStyleSelect ? qrDotStyleSelect.value : "classic",
+        qrCenterIcon: qrCenterIconSelect ? qrCenterIconSelect.value : "text",
         adSummary: buildAdSummary(slug),
         updatedAt: serverTimestamp()
       }, { merge: true });
@@ -1101,6 +1442,8 @@ if (loadItemsBtn) {
         if (qrCtaTextInput && data.qrCtaText) qrCtaTextInput.value = data.qrCtaText;
         if (qrShapeSelect && data.qrShape) qrShapeSelect.value = data.qrShape;
         if (qrBadgeShapeSelect && data.qrBadgeShape) qrBadgeShapeSelect.value = data.qrBadgeShape;
+        if (qrDotStyleSelect && data.qrDotStyle) qrDotStyleSelect.value = data.qrDotStyle;
+        if (qrCenterIconSelect && data.qrCenterIcon) qrCenterIconSelect.value = data.qrCenterIcon;
         if (data.businessType && typeSelect && customTypeInput) {
           const hasOption = Array.from(typeSelect.options).some((o) => o.value === data.businessType);
           if (hasOption) {
@@ -1294,10 +1637,20 @@ if (downloadQrBtn) {
         ctx.strokeRect(bx, by, badgeW, badgeH);
       }
 
+      const centerIconMode = qrCenterIconSelect ? qrCenterIconSelect.value : "text";
+      const EMBLEM_MAP = {
+        coffee: "☕",
+        diamond: "💎",
+        bolt: "⚡",
+        leaf: "🌿",
+        plane: "✈"
+      };
+      const badgeLabel = EMBLEM_MAP[centerIconMode] || initials;
+
       ctx.fillStyle = style.badgeText;
-      ctx.font = "800 28px system-ui, -apple-system, sans-serif";
+      ctx.font = centerIconMode !== "text" ? "34px system-ui, -apple-system, sans-serif" : "800 28px system-ui, -apple-system, sans-serif";
       ctx.textBaseline = "middle";
-      ctx.fillText(initials, w / 2, by + badgeH / 2);
+      ctx.fillText(badgeLabel, w / 2, by + badgeH / 2);
       ctx.restore();
 
       // Bottom CTA
